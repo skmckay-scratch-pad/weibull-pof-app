@@ -3,7 +3,8 @@
 # Tab 1: Weibull Explorer          - interactively explore a 2-parameter Weibull
 # Tab 2: Surrogate Age Analysis    - fit Weibull to condition-based surrogate ages
 #                                    (median-rank regression) and project PoF
-# Tab 3: Sensitivity Analysis      - placeholder
+# Tab 3: Sensitivity Analysis      - one-at-a-time sensitivity of conditional PoF
+#                                    to beta and eta (+/-20%) over six windows
 # ---------------------------------------------------------------------------
 
 library(shiny)
@@ -25,6 +26,12 @@ heat_scale   <- lapply(seq_along(heat_ramp), function(i) list((i - 1) / (length(
 curve_color  <- "#256abf"
 accent_color <- "#d1495b"
 ref_color    <- "#8a8a85"
+base_color   <- "#3d3d3a"
+
+# Sensitivity analysis settings
+sens_windows <- c(1, 3, 5, 10, 20, 50)
+param_colors <- c(beta = "#2a78d6", eta = "#eb6834")
+param_labels <- c(beta = "Shape (\u03b2)", eta = "Scale (\u03b7)")
 
 grade_colors <- function(n) grDevices::colorRampPalette(grade_ramp)(n)
 
@@ -162,12 +169,65 @@ ui <- page_navbar(
     )
   ),
 
-  # ---- Tab 3: Sensitivity Analysis (placeholder) ----
+  # ---- Tab 3: Sensitivity Analysis ----
   nav_panel(
     "Sensitivity Analysis",
-    card(
-      card_header("Sensitivity Analysis"),
-      p("Coming soon. This tab will hold a sensitivity analysis of the Weibull curves.")
+    layout_sidebar(
+      sidebar = sidebar(
+        width = 300,
+        selectInput("sens_group", "Asset group", choices = NULL),
+        helpText(HTML("Baseline &beta; and &eta; come from the median-rank fit (as on the ",
+                      "Surrogate Age Analysis tab). Each run varies one parameter from ",
+                      "&minus;20% to +20% in 1% steps while holding the other at baseline.")),
+        checkboxInput("sens_log", "Log scale for PoF axis on range charts", value = FALSE),
+        hr(),
+        downloadButton("sens_download", "Download all results (CSV)")
+      ),
+      layout_column_wrap(
+        width = 1 / 2,
+        value_box(HTML("Baseline shape (&beta;)"), textOutput("sens_beta")),
+        value_box(HTML("Baseline scale (&eta;, years)"), textOutput("sens_eta"))
+      ),
+      do.call(navset_card_tab, c(
+        list(id = "sens_tabs"),
+        list(nav_panel(
+          "All windows",
+          do.call(layout_column_wrap, c(
+            list(width = 1 / 3),
+            lapply(sens_windows, function(w) {
+              card(card_header(sprintf("%d-year window", w)),
+                   plotlyOutput(paste0("sens_grid_", w), height = "430px"))
+            })
+          )),
+          p(class = "text-muted small",
+            HTML("Blue bars: shape (&beta;) run. Orange bars: scale (&eta;) run. ",
+                 "Open circle = &minus;20%, filled circle = +20%, dark diamond = baseline. ",
+                 "Each panel has its own PoF axis."))
+        )),
+        lapply(sens_windows, function(w) {
+          nav_panel(
+            sprintf("%d yr", w),
+            card(
+              card_header(sprintf("Range of conditional PoF within %d year%s, by condition grade",
+                                  w, if (w == 1) "" else "s")),
+              plotlyOutput(paste0("sens_range_", w), height = "560px"),
+              card_footer(HTML("Bars span the minimum to maximum conditional PoF across the &plusmn;20% sweep. ",
+                               "Open circle = &minus;20%, filled circle = +20%, diamond = baseline."))
+            ),
+            layout_column_wrap(
+              width = 1 / 2,
+              card(card_header(HTML("Response to change in shape (&beta;)")),
+                   plotlyOutput(paste0("sens_resp_beta_", w), height = "420px")),
+              card(card_header(HTML("Response to change in scale (&eta;)")),
+                   plotlyOutput(paste0("sens_resp_eta_", w), height = "420px"))
+            ),
+            card(
+              card_header("Summary by condition grade"),
+              DTOutput(paste0("sens_table_", w))
+            )
+          )
+        })
+      ))
     )
   )
 )
@@ -396,6 +456,146 @@ server <- function(input, output, session) {
       f  <- sa_fit()
       df <- sa_proj()
       df <- cbind(asset_group = input$sa_group, beta = f$beta, eta = f$eta, df)
+      utils::write.csv(df, file, row.names = FALSE)
+    }
+  )
+
+  # ===== Tab 3: Sensitivity Analysis ======================================
+  observeEvent(sa_data(), {
+    groups <- sa_data()$Asset.Group
+    sel <- if (isTRUE(input$sens_group %in% groups)) input$sens_group else groups[1]
+    updateSelectInput(session, "sens_group", choices = groups, selected = sel)
+  })
+
+  sens_fit <- reactive({
+    req(input$sens_group)
+    df  <- sa_data()
+    row <- df[df$Asset.Group == input$sens_group, , drop = FALSE]
+    req(nrow(row) == 1)
+    ages <- unlist(row[1, -1, drop = TRUE])
+    ages <- ages[is.finite(ages) & ages > 0]
+    validate(need(length(ages) >= 3, "Need at least 3 positive surrogate ages to fit a Weibull curve."))
+    fit_weibull_mrr(ages, names(ages))
+  })
+
+  sens_res <- reactive({
+    f <- sens_fit()
+    sensitivity_run(f$points$age, f$points$grade, f$beta, f$eta, windows = sens_windows)
+  })
+
+  output$sens_beta <- renderText(sprintf("%.3f", sens_fit()$beta))
+  output$sens_eta  <- renderText(sprintf("%.1f", sens_fit()$eta))
+
+  range_chart <- function(sens, w, compact = FALSE, log_x = FALSE) {
+    s      <- sensitivity_summary(sens, w)
+    grades <- levels(sens$grade)
+    offset <- c(beta = -0.18, eta = 0.18)
+    p <- plot_ly()
+    for (param in c("beta", "eta")) {
+      d   <- s[s$parameter == param, ]
+      y   <- match(as.character(d$grade), grades) + offset[[param]]
+      col <- param_colors[[param]]
+      lab <- param_labels[[param]]
+      p <- p |>
+        add_segments(x = d$min_pof, xend = d$max_pof, y = y, yend = y,
+                     name = paste(lab, "range"), legendgroup = param,
+                     line = list(color = col, width = if (compact) 3 else 5),
+                     hoverinfo = "skip") |>
+        add_markers(x = d$pof_minus20, y = y, name = paste(lab, "\u221220%"), legendgroup = param,
+                    text = as.character(d$grade),
+                    marker = list(symbol = "circle-open", size = if (compact) 7 else 10,
+                                  color = col, line = list(width = 2, color = col)),
+                    hovertemplate = paste0("Grade %{text}<br>", lab, " \u221220%<br>PoF = %{x:.2%}<extra></extra>")) |>
+        add_markers(x = d$pof_plus20, y = y, name = paste(lab, "+20%"), legendgroup = param,
+                    text = as.character(d$grade),
+                    marker = list(symbol = "circle", size = if (compact) 7 else 10, color = col,
+                                  line = list(width = 1, color = "white")),
+                    hovertemplate = paste0("Grade %{text}<br>", lab, " +20%<br>PoF = %{x:.2%}<extra></extra>"))
+    }
+    b <- s[s$parameter == "beta", ]
+    p |>
+      add_markers(x = b$baseline, y = match(as.character(b$grade), grades), name = "Baseline",
+                  text = as.character(b$grade),
+                  marker = list(symbol = "diamond", size = if (compact) 7 else 10, color = base_color,
+                                line = list(width = 1, color = "white")),
+                  hovertemplate = "Grade %{text}<br>Baseline PoF = %{x:.2%}<extra></extra>") |>
+      layout(
+        xaxis = list(title = if (compact) "Conditional PoF" else sprintf("Conditional PoF within %d yr", w),
+                     type = if (log_x) "log" else "linear",
+                     tickformat = if (log_x) ".1%" else ".0%",
+                     gridcolor = "#eeeeee", zeroline = FALSE),
+        yaxis = list(title = if (compact) "" else "Condition grade",
+                     tickvals = seq_along(grades), ticktext = grades,
+                     autorange = "reversed", gridcolor = "#f5f5f5", zeroline = FALSE),
+        showlegend = !compact,
+        legend = list(orientation = "h", x = 0, y = 1.06),
+        margin = list(l = 50, r = 10, t = if (compact) 10 else 40, b = 50)
+      ) |>
+      config(displaylogo = FALSE)
+  }
+
+  response_chart <- function(sens, w, param) {
+    d      <- sens[sens$window == w & sens$parameter == param, ]
+    grades <- levels(sens$grade)
+    cols   <- grade_colors(length(grades))
+    lab    <- param_labels[[param]]
+    p <- plot_ly()
+    for (k in seq_along(grades)) {
+      dk <- d[d$grade == grades[k], ]
+      p <- p |>
+        add_lines(x = dk$pct_change, y = dk$cond_pof, name = grades[k],
+                  line = list(color = cols[k], width = 2),
+                  hovertemplate = paste0("Grade ", grades[k], "<br>", lab,
+                                         " change = %{x:+.0%}<br>PoF = %{y:.2%}<extra></extra>"))
+    }
+    p |>
+      layout(
+        xaxis = list(title = paste("Change in", lab, "from baseline"), tickformat = "+.0%",
+                     gridcolor = "#eeeeee", zeroline = FALSE),
+        yaxis = list(title = sprintf("Conditional PoF within %d yr", w), tickformat = ".0%",
+                     gridcolor = "#eeeeee", zeroline = FALSE),
+        shapes = list(list(type = "line", x0 = 0, x1 = 0, y0 = 0, y1 = 1, yref = "paper",
+                           line = list(color = ref_color, dash = "dash", width = 1))),
+        legend = list(title = list(text = "Condition")),
+        hovermode = "closest"
+      ) |>
+      config(displaylogo = FALSE)
+  }
+
+  for (w in sens_windows) local({
+    ww <- w
+    output[[paste0("sens_grid_", ww)]] <- renderPlotly(range_chart(sens_res(), ww, compact = TRUE, log_x = isTRUE(input$sens_log)))
+    output[[paste0("sens_range_", ww)]] <- renderPlotly(range_chart(sens_res(), ww, compact = FALSE, log_x = isTRUE(input$sens_log)))
+    output[[paste0("sens_resp_beta_", ww)]] <- renderPlotly(response_chart(sens_res(), ww, "beta"))
+    output[[paste0("sens_resp_eta_", ww)]]  <- renderPlotly(response_chart(sens_res(), ww, "eta"))
+    output[[paste0("sens_table_", ww)]] <- renderDT({
+      s <- sensitivity_summary(sens_res(), ww)
+      tbl <- data.frame(
+        Grade                        = as.character(s$grade),
+        Parameter                    = unname(param_labels[s$parameter]),
+        Baseline                     = s$baseline,
+        `PoF at \u221220%`           = s$pof_minus20,
+        `PoF at +20%`                = s$pof_plus20,
+        `Min PoF`                    = s$min_pof,
+        `Max PoF`                    = s$max_pof,
+        `Range (pct. points)`        = s$range_pp,
+        `Rel. change at \u221220%`   = s$rel_minus20,
+        `Rel. change at +20%`        = s$rel_plus20,
+        check.names = FALSE
+      )
+      datatable(tbl, rownames = FALSE,
+                options = list(dom = "t", pageLength = nrow(tbl), ordering = FALSE)) |>
+        formatPercentage(names(tbl)[3:8], digits = 2) |>
+        formatPercentage(names(tbl)[9:10], digits = 1)
+    })
+  })
+
+  output$sens_download <- downloadHandler(
+    filename = function() paste0("pof_sensitivity_", gsub("[^A-Za-z0-9]+", "_", input$sens_group), ".csv"),
+    content = function(file) {
+      f  <- sens_fit()
+      df <- sens_res()
+      df <- cbind(asset_group = input$sens_group, baseline_beta = f$beta, baseline_eta = f$eta, df)
       utils::write.csv(df, file, row.names = FALSE)
     }
   )

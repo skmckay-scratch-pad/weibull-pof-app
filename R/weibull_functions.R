@@ -98,3 +98,56 @@ project_pof <- function(ages, grades, years_ahead, beta, eta) {
     stringsAsFactors  = FALSE
   )
 }
+
+# One-at-a-time sensitivity of conditional PoF ------------------------------
+# Varies beta (eta fixed) and eta (beta fixed) by `pct_changes` around the
+# baseline, for each analysis window (years ahead) and each condition grade.
+# Returns a long data frame: parameter, pct_change, window, grade, age,
+# beta_used, eta_used, cond_pof.
+sensitivity_run <- function(ages, grades, beta, eta,
+                            windows = c(1, 3, 5, 10, 20, 50),
+                            pct_changes = seq(-0.20, 0.20, by = 0.01)) {
+  pct_changes <- round(pct_changes, 4)
+  one_param <- function(param) {
+    grid <- expand.grid(g = seq_along(ages), pct_change = pct_changes, window = windows)
+    b <- if (param == "beta") beta * (1 + grid$pct_change) else rep(beta, nrow(grid))
+    e <- if (param == "eta")  eta  * (1 + grid$pct_change) else rep(eta,  nrow(grid))
+    data.frame(
+      parameter  = param,
+      pct_change = grid$pct_change,
+      window     = grid$window,
+      grade      = factor(grades[grid$g], levels = grades),
+      age        = ages[grid$g],
+      beta_used  = b,
+      eta_used   = e,
+      cond_pof   = weibull_conditional_pof(ages[grid$g], grid$window, b, e),
+      stringsAsFactors = FALSE
+    )
+  }
+  rbind(one_param("beta"), one_param("eta"))
+}
+
+# Per-grade summary of a sensitivity run for one window.
+sensitivity_summary <- function(sens, window) {
+  d <- sens[sens$window == window, ]
+  out <- lapply(split(d, list(d$parameter, d$grade), drop = TRUE), function(x) {
+    base <- x$cond_pof[x$pct_change == 0]
+    lo   <- x$cond_pof[which.min(x$pct_change)]
+    hi   <- x$cond_pof[which.max(x$pct_change)]
+    data.frame(
+      grade       = x$grade[1],
+      parameter   = x$parameter[1],
+      baseline    = base,
+      pof_minus20 = lo,
+      pof_plus20  = hi,
+      min_pof     = min(x$cond_pof),
+      max_pof     = max(x$cond_pof),
+      range_pp    = max(x$cond_pof) - min(x$cond_pof),
+      rel_minus20 = if (base > 0) lo / base - 1 else NA_real_,
+      rel_plus20  = if (base > 0) hi / base - 1 else NA_real_,
+      stringsAsFactors = FALSE
+    )
+  })
+  out <- do.call(rbind, out)
+  out[order(out$grade, out$parameter), , drop = FALSE]
+}

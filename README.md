@@ -16,7 +16,16 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
      - **unconditional PoF**, F(t + Δ)
      - **conditional PoF**, [F(t + Δ) − F(t)] / [1 − F(t)]
    - shows a heatmap you can toggle between the two, and lets you download the projections as a CSV
-3. **Sensitivity Analysis.** Placeholder for future work.
+3. **Sensitivity Analysis.** A one-at-a-time sensitivity analysis of **conditional PoF** for an asset group you select (separate from tab 2). The baseline uses the median-rank β and η for that group.
+   - **Shape run:** β × (1 + p) for p = −20% to +20% in 1% steps, with η at baseline.
+   - **Scale run:** η × (1 + p) over the same range, with β at baseline.
+   - Each condition grade is evaluated at its surrogate age for six separate windows: 1, 3, 5, 10, 20 and 50 years.
+   - **All windows** grid: compact range charts for all six windows.
+   - **Per-window sub-tabs:**
+     - a range chart by grade (min–max bars for each run, markers at −20%, +20% and baseline)
+     - response curves (PoF against % change) for β and η
+     - a summary table
+   - Download all results as a CSV.
 
 ## Data
 
@@ -33,6 +42,7 @@ shiny::runApp()   # from the repository root
 
 ```
 app.R                    # UI and server
-R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, median-rank regression, data reader
+R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, median-rank regression,
+                         # data reader, sensitivity run and summary
 data/SurrogateAgeDemo.xlsx
 ```
