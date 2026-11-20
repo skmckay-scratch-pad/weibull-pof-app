@@ -571,18 +571,17 @@ server <- function(input, output, session) {
     output[[paste0("sens_table_", ww)]] <- renderDT({
       s <- sensitivity_summary(sens_res(), ww)
       tbl <- data.frame(
-        Grade                        = as.character(s$grade),
-        Parameter                    = unname(param_labels[s$parameter]),
-        Baseline                     = s$baseline,
-        `PoF at \u221220%`           = s$pof_minus20,
-        `PoF at +20%`                = s$pof_plus20,
-        `Min PoF`                    = s$min_pof,
-        `Max PoF`                    = s$max_pof,
-        `Range (pct. points)`        = s$range_pp,
-        `Rel. change at \u221220%`   = s$rel_minus20,
-        `Rel. change at +20%`        = s$rel_plus20,
-        check.names = FALSE
+        as.character(s$grade),
+        unname(param_labels[s$parameter]),
+        s$baseline, s$pof_minus20, s$pof_plus20,
+        s$min_pof, s$max_pof, s$range_pp,
+        s$rel_minus20, s$rel_plus20,
+        stringsAsFactors = FALSE
       )
+      names(tbl) <- c("Grade", "Parameter", "Baseline",
+                      "PoF at \u221220%", "PoF at +20%", "Min PoF", "Max PoF",
+                      "Range (pct. points)",
+                      "Rel. change at \u221220%", "Rel. change at +20%")
       datatable(tbl, rownames = FALSE,
                 options = list(dom = "t", pageLength = nrow(tbl), ordering = FALSE)) |>
         formatPercentage(names(tbl)[3:8], digits = 2) |>
