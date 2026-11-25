@@ -15,34 +15,40 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
    - brackets parameter uncertainty with up to **500 resampling iterations** (fixed seed). Each iteration drops 1–2 experts at random, then a random share of the remaining points (20% by default), and refits.
    - reports the 10th, 50th and 90th percentiles of β and η, with a β–η scatter and histograms of the iterations
    - lets you download the iteration results as a CSV
-3. **Surrogate Age Analysis.** Pick an asset group from the surrogate-age workbook. The app:
-   - fits β and η by **median-rank regression**: Bernard's ranks (i − 0.3)/(n + 0.4) across the condition grades, with a regression of ln(−ln(1 − F)) on ln(t)
-   - reports β, η, R² and B10 life, plus a fit table and a Weibull probability plot
-   - projects each grade forward 0 to 50 years (years added to the surrogate age) and plots
-     - **unconditional PoF**, F(t + Δ)
-     - **conditional PoF**, [F(t + Δ) − F(t)] / [1 − F(t)]
-   - shows a heatmap you can toggle between the two, and lets you download the projections as a CSV
-4. **Sensitivity Analysis.** A one-at-a-time sensitivity analysis of **conditional PoF** for an asset group you select (separate from the Surrogate Age tab). The baseline uses the median-rank β and η for that group.
-   - **Shape run:** β × (1 + p) for p = −20% to +20% in 1% steps, with η at baseline.
-   - **Scale run:** η × (1 + p) over the same range, with β at baseline.
-   - Each condition grade is evaluated at its surrogate age for six separate windows: 1, 3, 5, 10, 20 and 50 years.
-   - **All windows** grid: compact range charts for all six windows.
-   - **Per-window sub-tabs:**
-     - a range chart by grade (min–max bars for each run, markers at −20%, +20% and baseline)
-     - response curves (PoF against % change) for β and η
-     - a summary table
+
+   The Surrogate Age and Sensitivity tabs use the same fits and resampling settings (computed once for each group and reused).
+3. **Surrogate Age Analysis.** Pick an asset group from the expert-elicitation data and a parameter source: the best fit, or the 10th, 50th or 90th percentile from tab 2.
+   - **D-** is the age at which that curve reaches a chosen PoF (default 63.2%, so D- = η).
+   - **F-** is the age at a higher PoF (default 99%).
+   - A table links each condition grade to its surrogate age using fixed relationships:
+
+     | Grade | Surrogate age |
+     |---|---|
+     | A … C | 3/12 … 9/12 × D- |
+     | C-, D+, D | 13/16, 14/16, 15/16 × D- |
+     | D- | anchor 1 |
+     | F+, F | D- + ⅓ or ⅔ of (F- − D-) |
+     | F- | anchor 2 |
+     | CF | F- + ⅓ (F- − D-) |
+
+   - Each grade is projected 0 to 50 years ahead, showing **unconditional PoF** F(t + Δ) and **conditional PoF** [F(t + Δ) − F(t)] / [1 − F(t)], with a heatmap that toggles between the two and a CSV download.
+4. **Sensitivity Analysis.** A one-at-a-time sensitivity analysis of **conditional PoF** for an asset group you select, with its own choice of baseline parameters and D-/F- levels.
+   - β is swept across its **minimum–maximum** range from the tab 2 resampling (or its 10th–90th percentile range) in 41 steps plus the baseline, with η at baseline. η is then swept the same way, with β at baseline.
+   - Surrogate ages stay fixed at their baseline values.
+   - Results cover six separate windows (1, 3, 5, 10, 20 and 50 years):
+     - an **All windows** grid of range charts
+     - one sub-tab per window, with a range chart by grade, response curves and a summary table
    - Download all results as a CSV.
 
 ## Data
 
 `data/ExpertElicitation.csv` holds expert PoF estimates with the columns `Asset.Group`, `Expert`, `Time.years` and `Value` (PoF from 0 to 1). You can upload a replacement with the same columns on the Expert Elicitation tab.
 
-`data/SurrogateAgeDemo.xlsx` holds surrogate ages in years by asset group (rows) and condition grade (columns), from **A** (best) to **CF** (worst). You can upload a different workbook with the same layout from the sidebar of the Surrogate Age Analysis tab.
 
 ## Running the app
 
 ```r
-install.packages(c("shiny", "bslib", "plotly", "readxl", "DT"))
+install.packages(c("shiny", "bslib", "plotly", "DT"))
 shiny::runApp()   # from the repository root
 ```
 
@@ -50,9 +56,8 @@ shiny::runApp()   # from the repository root
 
 ```
 app.R                    # UI and server
-R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, median-rank regression,
-                         # data readers, sensitivity run and summary,
+R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, condition-to-age rules,
+                         # PoF projection, sensitivity sweep and summary,
                          # NLS fit and resampling for expert elicitation
-data/SurrogateAgeDemo.xlsx
 data/ExpertElicitation.csv
 ```

@@ -29,57 +29,46 @@ weibull_conditional_pof <- function(t, delta, beta, eta) {
   ifelse(f_t >= 1, 1, (f_td - f_t) / (1 - f_t))
 }
 
-# Bernard's approximation of median ranks
-bernard_median_rank <- function(i, n) {
-  (i - 0.3) / (n + 0.4)
-}
+# Condition grade -> surrogate age ----------------------------------------
+# Two anchor ages: D- and F-.
+#   A .. C   : k/12 x D-  (k = 3..9)
+#   C- .. D  : k/16 x D-  (k = 13..15)
+#   D-       : anchor 1
+#   F+, F    : D- + 1/3 and 2/3 of (F- - D-)
+#   F-       : anchor 2
+#   CF       : F- + 1/3 (F- - D-)
+condition_grades <- c("A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-",
+                      "F+", "F", "F-", "CF")
 
-# Median-rank regression (rank regression of Y on X)
-#   x = ln(t),  y = ln(-ln(1 - F))
-#   y = beta * x - beta * ln(eta)
-# Returns a list with beta, eta, r_squared and the plotting-position table.
-fit_weibull_mrr <- function(ages, labels = names(ages)) {
-  ok <- is.finite(ages) & ages > 0
-  ages <- ages[ok]
-  if (is.null(labels)) labels <- seq_along(ages) else labels <- labels[ok]
-
-  n   <- length(ages)
-  ord <- order(ages)
-  i   <- integer(n)
-  i[ord] <- seq_len(n)
-
-  F_rank <- bernard_median_rank(i, n)
-  x <- log(ages)
-  y <- log(-log(1 - F_rank))
-
-  fit  <- stats::lm(y ~ x)
-  beta <- unname(stats::coef(fit)[2])
-  eta  <- unname(exp(-stats::coef(fit)[1] / beta))
-  r2   <- summary(fit)$r.squared
-
-  points <- data.frame(
-    grade        = labels,
-    rank         = i,
-    age          = ages,
-    median_rank  = F_rank,
-    fitted_pof   = weibull_cdf(ages, beta, eta),
+condition_rules <- function() {
+  data.frame(
+    grade = condition_grades,
+    rule  = c("3/12 × D-", "4/12 × D-", "5/12 × D-", "6/12 × D-", "7/12 × D-",
+              "8/12 × D-", "9/12 × D-", "13/16 × D-", "14/16 × D-", "15/16 × D-",
+              "Anchor: age at D- PoF level",
+              "D- + ⅓ (F- − D-)", "D- + ⅔ (F- − D-)",
+              "Anchor: age at F- PoF level",
+              "F- + ⅓ (F- − D-)"),
+    # age = m_d * D- + m_f * F-
+    m_d = c(3/12, 4/12, 5/12, 6/12, 7/12, 8/12, 9/12, 13/16, 14/16, 15/16, 1,
+            2/3, 1/3, 0, -1/3),
+    m_f = c(rep(0, 11), 1/3, 2/3, 1, 4/3),
     stringsAsFactors = FALSE
   )
-
-  list(beta = beta, eta = eta, r_squared = r2, n = n, points = points)
 }
 
-# Read the surrogate-age workbook into a wide data frame.
-# First column = asset group; remaining columns = condition grades (best -> worst).
-read_surrogate_ages <- function(path) {
-  df <- readxl::read_excel(path, .name_repair = "minimal")
-  df <- as.data.frame(df, stringsAsFactors = FALSE)
-  names(df)[1] <- "Asset.Group"
-  df$Asset.Group <- trimws(as.character(df$Asset.Group))
-  df <- df[!is.na(df$Asset.Group) & df$Asset.Group != "", , drop = FALSE]
-  grade_cols <- names(df)[-1]
-  df[grade_cols] <- lapply(df[grade_cols], function(v) suppressWarnings(as.numeric(v)))
-  df
+# Surrogate age table from the two anchor ages
+surrogate_age_table <- function(d_minus, f_minus) {
+  r <- condition_rules()
+  r$multiplier <- ifelse(r$m_f == 0, r$m_d, NA_real_)
+  r$age <- r$m_d * d_minus + r$m_f * f_minus
+  r
+}
+
+# Anchor ages from a Weibull curve and the PoF levels that define D- and F-
+anchor_ages <- function(beta, eta, p_dminus = 1 - exp(-1), p_fminus = 0.99) {
+  c(d_minus = weibull_quantile(p_dminus, beta, eta),
+    f_minus = weibull_quantile(p_fminus, beta, eta))
 }
 
 # Project PoF for each condition grade over a range of additional years.
@@ -100,27 +89,35 @@ project_pof <- function(ages, grades, years_ahead, beta, eta) {
 }
 
 # One-at-a-time sensitivity of conditional PoF ------------------------------
-# Varies beta (eta fixed) and eta (beta fixed) by `pct_changes` around the
-# baseline, for each analysis window (years ahead) and each condition grade.
-# Returns a long data frame: parameter, pct_change, window, grade, age,
-# beta_used, eta_used, cond_pof.
-sensitivity_run <- function(ages, grades, beta, eta,
-                            windows = c(1, 3, 5, 10, 20, 50),
-                            pct_changes = seq(-0.20, 0.20, by = 0.01)) {
-  pct_changes <- round(pct_changes, 4)
+# Sweeps beta over [beta_range] (eta at baseline) and eta over [eta_range]
+# (beta at baseline) in `n_steps` evenly spaced values, plus the baseline value.
+# Surrogate ages are held fixed.  Returns a long data frame: parameter, value,
+# rel_change, is_baseline, is_low, is_high, window, grade, age, cond_pof.
+sensitivity_run <- function(ages, grades, beta, eta, beta_range, eta_range,
+                            windows = c(1, 3, 5, 10, 20, 50), n_steps = 41) {
+  sweep_vals <- function(rng, base) {
+    v <- seq(rng[1], rng[2], length.out = n_steps)
+    sort(unique(c(v, base)))
+  }
   one_param <- function(param) {
-    grid <- expand.grid(g = seq_along(ages), pct_change = pct_changes, window = windows)
-    b <- if (param == "beta") beta * (1 + grid$pct_change) else rep(beta, nrow(grid))
-    e <- if (param == "eta")  eta  * (1 + grid$pct_change) else rep(eta,  nrow(grid))
+    base <- if (param == "beta") beta else eta
+    rng  <- if (param == "beta") beta_range else eta_range
+    vals <- sweep_vals(rng, base)
+    grid <- expand.grid(g = seq_along(ages), v = seq_along(vals), window = windows)
+    val  <- vals[grid$v]
+    b <- if (param == "beta") val else rep(beta, nrow(grid))
+    e <- if (param == "eta")  val else rep(eta,  nrow(grid))
     data.frame(
-      parameter  = param,
-      pct_change = grid$pct_change,
-      window     = grid$window,
-      grade      = factor(grades[grid$g], levels = grades),
-      age        = ages[grid$g],
-      beta_used  = b,
-      eta_used   = e,
-      cond_pof   = weibull_conditional_pof(ages[grid$g], grid$window, b, e),
+      parameter   = param,
+      value       = val,
+      rel_change  = val / base - 1,
+      is_baseline = val == base,
+      is_low      = grid$v == which.min(abs(vals - rng[1])),
+      is_high     = grid$v == which.min(abs(vals - rng[2])),
+      window      = grid$window,
+      grade       = factor(grades[grid$g], levels = grades),
+      age         = ages[grid$g],
+      cond_pof    = weibull_conditional_pof(ages[grid$g], grid$window, b, e),
       stringsAsFactors = FALSE
     )
   }
@@ -131,20 +128,22 @@ sensitivity_run <- function(ages, grades, beta, eta,
 sensitivity_summary <- function(sens, window) {
   d <- sens[sens$window == window, ]
   out <- lapply(split(d, list(d$parameter, d$grade), drop = TRUE), function(x) {
-    base <- x$cond_pof[x$pct_change == 0]
-    lo   <- x$cond_pof[which.min(x$pct_change)]
-    hi   <- x$cond_pof[which.max(x$pct_change)]
+    base <- x$cond_pof[x$is_baseline][1]
+    lo   <- x$cond_pof[x$is_low][1]
+    hi   <- x$cond_pof[x$is_high][1]
     data.frame(
       grade       = x$grade[1],
       parameter   = x$parameter[1],
+      value_low   = x$value[x$is_low][1],
+      value_high  = x$value[x$is_high][1],
       baseline    = base,
-      pof_minus20 = lo,
-      pof_plus20  = hi,
+      pof_low     = lo,
+      pof_high    = hi,
       min_pof     = min(x$cond_pof),
       max_pof     = max(x$cond_pof),
       range_pp    = max(x$cond_pof) - min(x$cond_pof),
-      rel_minus20 = if (base > 0) lo / base - 1 else NA_real_,
-      rel_plus20  = if (base > 0) hi / base - 1 else NA_real_,
+      rel_low     = if (isTRUE(base > 0)) lo / base - 1 else NA_real_,
+      rel_high    = if (isTRUE(base > 0)) hi / base - 1 else NA_real_,
       stringsAsFactors = FALSE
     )
   })
