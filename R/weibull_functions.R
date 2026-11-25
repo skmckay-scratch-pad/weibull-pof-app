@@ -151,3 +151,107 @@ sensitivity_summary <- function(sens, window) {
   out <- do.call(rbind, out)
   out[order(out$grade, out$parameter), , drop = FALSE]
 }
+
+# Expert elicitation -------------------------------------------------------
+
+# Read expert-elicitation CSV: Asset.Group, Expert, Time.years, Value (PoF 0-1)
+read_elicitation <- function(path) {
+  df <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE, strip.white = TRUE)
+  need <- c("Asset.Group", "Expert", "Time.years", "Value")
+  missing <- setdiff(need, names(df))
+  if (length(missing)) stop("Missing column(s): ", paste(missing, collapse = ", "))
+  df <- df[need]
+  df$Asset.Group <- trimws(as.character(df$Asset.Group))
+  df$Expert      <- trimws(as.character(df$Expert))
+  df$Time.years  <- suppressWarnings(as.numeric(df$Time.years))
+  df$Value       <- suppressWarnings(as.numeric(df$Value))
+  df <- df[!is.na(df$Asset.Group) & df$Asset.Group != "" &
+           is.finite(df$Time.years) & df$Time.years > 0 &
+           is.finite(df$Value) & df$Value >= 0 & df$Value <= 1, , drop = FALSE]
+  df
+}
+
+# Fit a 2-parameter Weibull CDF to (t, F) points by nonlinear least squares on
+# the PoF scale.  Values of exactly 0 or 1 are used as-is.  Starting values come
+# from a Weibull-plot regression with F clipped to [0.001, 0.999].
+fit_weibull_nls <- function(t, F_obs) {
+  ok <- is.finite(t) & t > 0 & is.finite(F_obs)
+  t <- t[ok]; F_obs <- F_obs[ok]
+  fail <- list(beta = NA_real_, eta = NA_real_, r_squared = NA_real_, sse = NA_real_,
+               n = length(t), converged = FALSE)
+  if (length(t) < 3 || length(unique(t)) < 2) return(fail)
+
+  # Starting values
+  Fc <- pmin(pmax(F_obs, 0.001), 0.999)
+  x  <- log(t); y <- log(-log(1 - Fc))
+  st <- tryCatch({
+    cf <- stats::coef(stats::lm(y ~ x))
+    b0 <- unname(cf[2]); e0 <- unname(exp(-cf[1] / cf[2]))
+    if (!is.finite(b0) || b0 <= 0 || !is.finite(e0) || e0 <= 0) stop("bad start")
+    c(log(b0), log(e0))
+  }, error = function(e) c(log(2), log(stats::median(t))))
+
+  sse_fn <- function(p) {
+    f <- weibull_cdf(t, exp(p[1]), exp(p[2]))
+    s <- sum((F_obs - f)^2)
+    if (!is.finite(s)) 1e10 else s
+  }
+
+  # Nelder-Mead from the regression start, then polish with BFGS
+  o1 <- tryCatch(stats::optim(st, sse_fn, method = "Nelder-Mead",
+                              control = list(maxit = 2000, reltol = 1e-12)),
+                 error = function(e) NULL)
+  if (is.null(o1)) return(fail)
+  o2 <- tryCatch(stats::optim(o1$par, sse_fn, method = "BFGS", control = list(maxit = 500)),
+                 error = function(e) o1)
+  o  <- if (o2$value <= o1$value) o2 else o1
+
+  beta <- exp(o$par[1]); eta <- exp(o$par[2])
+  sst  <- sum((F_obs - mean(F_obs))^2)
+  list(beta = beta, eta = eta,
+       r_squared = if (sst > 0) 1 - o$value / sst else NA_real_,
+       sse = o$value, n = length(t),
+       converged = is.finite(beta) && is.finite(eta) && beta > 0 && eta > 0)
+}
+
+# Resampling to bracket parameter uncertainty.  Each iteration drops 1-2
+# experts at random (always keeping at least 2), then drops a random
+# `drop_frac` share of the remaining points, and refits.
+resample_elicitation <- function(d, n_iter = 500, drop_experts = 1:2,
+                                 drop_frac = 0.20, seed = 2026) {
+  n_iter  <- min(max(1, round(n_iter)), 500)
+  experts <- unique(d$Expert)
+  ne      <- length(experts)
+  set.seed(seed)
+  res <- vector("list", n_iter)
+  for (it in seq_len(n_iter)) {
+    k <- if (length(drop_experts) > 1) sample(drop_experts, 1) else drop_experts
+    k <- max(0, min(k, ne - 2))
+    dropped <- if (k > 0) sample(experts, k) else character(0)
+    di <- d[!d$Expert %in% dropped, , drop = FALSE]
+    n_drop <- round(drop_frac * nrow(di))
+    if (n_drop > 0 && nrow(di) - n_drop >= 3) {
+      di <- di[-sample(nrow(di), n_drop), , drop = FALSE]
+    }
+    f <- fit_weibull_nls(di$Time.years, di$Value)
+    res[[it]] <- data.frame(
+      iteration       = it,
+      experts_dropped = paste(dropped, collapse = "; "),
+      n_points        = nrow(di),
+      beta            = f$beta,
+      eta             = f$eta,
+      r_squared       = f$r_squared,
+      converged       = f$converged,
+      stringsAsFactors = FALSE
+    )
+  }
+  do.call(rbind, res)
+}
+
+# Pointwise PoF percentiles across a set of (beta, eta) pairs
+pof_band <- function(t, betas, etas, probs = c(0.10, 0.50, 0.90)) {
+  m <- vapply(seq_along(betas), function(i) weibull_cdf(t, betas[i], etas[i]), numeric(length(t)))
+  if (is.null(dim(m))) m <- matrix(m, nrow = length(t))
+  q <- t(apply(m, 1, stats::quantile, probs = probs, na.rm = TRUE))
+  data.frame(t = t, lo = q[, 1], mid = q[, 2], hi = q[, 3])
+}
