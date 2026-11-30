@@ -182,6 +182,19 @@ ui <- page_navbar(
         tags$li(HTML("<b>Surrogate Age Analysis:</b> set the D- and F- anchor ages as the ages at chosen PoF levels on the fitted, percentile or prior USACE curve, link every condition grade from A to CF to a surrogate age, and project unconditional and conditional PoF up to 50 years ahead.")),
         tags$li(HTML("<b>Sensitivity Analysis:</b> sweep &beta; and &eta; across the range found by resampling, and summarize how conditional PoF responds for each condition grade over windows of 1, 3, 5, 10, 20 and 50 years."))
       ),
+      h4(class = "mt-4", "Comparison with prior USACE models"),
+      p(HTML(paste(
+        "The table compares the Weibull parameters fitted to the expert-elicitation data (the best fit to all",
+        "estimates for each group, as on the Expert Elicitation tab) with the parameters of the prior USACE",
+        "models from the asset group descriptions. &Delta;&beta; and &Delta;&eta; are the differences relative",
+        "to the prior. With the bundled data, the scale parameter (&eta;, the characteristic life at which 63.2%",
+        "of components have failed) agrees closely with the prior models for every group, typically within a few",
+        "percent. The shape parameter (&beta;) differs much more, which means the experts expect failures to",
+        "concentrate around the characteristic life either more sharply (higher &beta;) or more gradually",
+        "(lower &beta;) than the prior models assume. Groups with a low R<sup>2</sup> have more disagreement among",
+        "experts, so their fitted parameters, especially &beta;, are less certain."
+      ))),
+      DTOutput("home_compare"),
       h4(class = "mt-4", "Relevant resources"),
       tags$ul(lapply(resources, resource_item)),
       p(class = "text-muted small mt-3",
@@ -425,6 +438,46 @@ ui <- page_navbar(
 
 # Server --------------------------------------------------------------------
 server <- function(input, output, session) {
+
+  # ===== Home: comparison with prior USACE models =========================
+  home_compare_data <- reactive({
+    df   <- ee_data()
+    desc <- desc_data()
+    groups <- unique(df$Asset.Group)
+    rows <- lapply(groups, function(g) {
+      d  <- df[df$Asset.Group == g, , drop = FALSE]
+      f  <- fit_weibull_nls(d$Time.years, d$Value)
+      ds <- if (g %in% names(desc)) desc[[g]] else NULL
+      pb <- if (is.null(ds)) NA_real_ else ds$prior_beta
+      pe <- if (is.null(ds)) NA_real_ else ds$prior_eta
+      data.frame(
+        id = if (is.null(ds)) NA_real_ else ds$id, group = g,
+        beta = f$beta, eta = f$eta, r2 = f$r_squared,
+        prior_beta = pb, prior_eta = pe,
+        d_beta = f$beta / pb - 1, d_eta = f$eta / pe - 1,
+        stringsAsFactors = FALSE
+      )
+    })
+    out <- do.call(rbind, rows)
+    out[order(is.na(out$id), out$id, out$group), , drop = FALSE]
+  })
+
+  output$home_compare <- renderDT({
+    x <- home_compare_data()
+    tbl <- data.frame(
+      ifelse(is.na(x$id), "", format(x$id)), x$group,
+      round(x$beta, 2), round(x$eta, 1), round(x$r2, 2),
+      x$prior_beta, x$prior_eta,
+      x$d_beta, x$d_eta,
+      stringsAsFactors = FALSE
+    )
+    names(tbl) <- c("ID", "Asset group", "Best-fit \u03b2", "Best-fit \u03b7 (yr)", "R\u00b2",
+                    "Prior \u03b2", "Prior \u03b7 (yr)", "\u0394\u03b2", "\u0394\u03b7")
+    datatable(tbl, rownames = FALSE,
+              options = list(dom = "t", pageLength = nrow(tbl), ordering = TRUE, scrollX = TRUE,
+                             columnDefs = list(list(className = "dt-right", targets = c(0, 2:8))))) |>
+      formatPercentage(8:9, digits = 0)
+  })
 
   # ===== Tab 1: Weibull Explorer ==========================================
   beta <- link_inputs(input, session, "beta", 0.1, 10, 0.05)

@@ -6,7 +6,7 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
 
 ## Tabs
 
-0. **Home.** The app's purpose, a guide to each tab, and relevant resources: citations with links to bundled PDF copies (in `reports/`) and to official sources where they exist.
+0. **Home.** The app's purpose, a guide to each tab, a **comparison with prior USACE models** (the best-fit β and η from the expert data for every asset group alongside the prior USACE parameters, with R² and the % differences), and relevant resources: citations with links to bundled PDF copies (in `reports/`) and to official sources where they exist.
 1. **Weibull Explorer.** Adjust the shape (β) and scale (η) with linked sliders and numeric boxes, and see the cumulative PoF curve, F(t) = 1 − exp[−(t/η)^β], on an interactive plotly chart. It includes:
    - a reference line at t = η (63.2% PoF)
    - a PoF and reliability readout at a time you choose
