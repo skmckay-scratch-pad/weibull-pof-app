@@ -254,3 +254,33 @@ pof_band <- function(t, betas, etas, probs = c(0.10, 0.50, 0.90)) {
   q <- t(apply(m, 1, stats::quantile, probs = probs, na.rm = TRUE))
   data.frame(t = t, lo = q[, 1], mid = q[, 2], hi = q[, 3])
 }
+
+# Asset group descriptions --------------------------------------------------
+# CSV columns: Asset.Group, ID, Weibull.Shape, Weibull.Scale, Asset.Type, Example
+# Returns a named list (by asset group) of:
+#   id, prior_beta, prior_eta, types = named list (asset type -> examples)
+read_asset_descriptions <- function(path) {
+  df <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE,
+                        strip.white = TRUE, na.strings = c("", "NA"))
+  need <- c("Asset.Group", "ID", "Weibull.Shape", "Weibull.Scale", "Asset.Type", "Example")
+  missing <- setdiff(need, names(df))
+  if (length(missing)) stop("Missing column(s): ", paste(missing, collapse = ", "))
+  df$Asset.Group <- trimws(as.character(df$Asset.Group))
+  df <- df[!is.na(df$Asset.Group) & df$Asset.Group != "", , drop = FALSE]
+  groups <- unique(df$Asset.Group)
+  out <- lapply(groups, function(g) {
+    d <- df[df$Asset.Group == g, , drop = FALSE]
+    num1 <- function(v) { v <- suppressWarnings(as.numeric(v)); v <- v[is.finite(v)]; if (length(v)) v[1] else NA_real_ }
+    types <- unique(trimws(d$Asset.Type[!is.na(d$Asset.Type)]))
+    list(
+      id         = num1(d$ID),
+      prior_beta = num1(d$Weibull.Shape),
+      prior_eta  = num1(d$Weibull.Scale),
+      types      = stats::setNames(lapply(types, function(t) {
+        ex <- trimws(d$Example[!is.na(d$Asset.Type) & trimws(d$Asset.Type) == t])
+        unique(ex[!is.na(ex) & ex != "" & tolower(ex) != "none"])
+      }), types)
+    )
+  })
+  stats::setNames(out, groups)
+}

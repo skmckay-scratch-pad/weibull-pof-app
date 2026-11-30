@@ -18,6 +18,7 @@ library(DT)
 source(file.path("R", "weibull_functions.R"), local = TRUE)
 
 default_ee_path   <- file.path("data", "ExpertElicitation.csv")
+default_desc_path <- file.path("data", "AssetGroupDescriptions.csv")
 
 # Repository and bundled reports (served from GitHub so they are not bundled
 # into the browser-based Shinylive app)
@@ -45,6 +46,39 @@ resources <- list(
        file = "Schultz_et_al_2026_ERDC_TR-26-24.pdf", url = NULL, url_label = NULL)
 )
 
+# Card describing an asset group: ID, prior USACE Weibull, asset types, examples
+group_card <- function(group, d) {
+  if (is.null(d)) {
+    return(card(card_header(strong(group)),
+                p(class = "text-muted mb-0", "No description is available for this asset group.")))
+  }
+  types <- names(d$types)
+  fmt_num <- function(x, digits) if (is.finite(x)) format(round(x, digits), nsmall = 0) else "n/a"
+  card(
+    card_header(
+      class = "d-flex flex-wrap justify-content-between align-items-center gap-2",
+      strong(if (is.finite(d$id)) paste0(d$id, " \u00b7 ", group) else group),
+      span(class = "small text-muted",
+           HTML(sprintf("Prior USACE Weibull model: &beta; = %s, &eta; = %s yr",
+                        fmt_num(d$prior_beta, 2), fmt_num(d$prior_eta, 1))))
+    ),
+    div(
+      span(class = "me-2 fw-semibold", "Asset types:"),
+      lapply(types, function(t) span(class = "badge rounded-pill text-bg-light border me-1 mb-1 fw-normal", t))
+    ),
+    accordion(
+      open = FALSE,
+      accordion_panel(
+        "Show examples",
+        tags$ul(class = "mb-0", lapply(types, function(t) {
+          ex <- d$types[[t]]
+          tags$li(strong(t), if (length(ex)) paste0(": ", paste(ex, collapse = ", ")) else "")
+        }))
+      )
+    )
+  )
+}
+
 resource_item <- function(r) {
   links <- list(tags$a(href = report_link(r$file), target = "_blank", rel = "noopener", "PDF"))
   if (!is.null(r$url)) {
@@ -65,6 +99,7 @@ accent_color <- "#d1495b"
 ref_color    <- "#8a8a85"
 base_color   <- "#3d3d3a"
 band_color   <- "rgba(138, 138, 133, 0.22)"
+prior_color  <- "#d95926"   # prior USACE model (dashed / x marker)
 # Categorical palette for experts (fixed order; experts beyond 8 drawn in gray)
 expert_palette <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948")
 expert_colors  <- function(n) c(expert_palette, rep("#a3a39e", max(0, n - length(expert_palette))))[seq_len(n)]
@@ -73,7 +108,7 @@ expert_colors  <- function(n) c(expert_palette, rep("#a3a39e", max(0, n - length
 sens_windows <- c(1, 3, 5, 10, 20, 50)
 param_colors <- c(beta = "#2a78d6", eta = "#eb6834")
 param_labels <- c(beta = "Shape (\u03b2)", eta = "Scale (\u03b7)")
-param_source_choices <- c("Best fit (all data)" = "best", "10th percentile" = "p10",
+param_source_choices <- c("Best fit (all data)" = "best", "Prior USACE model" = "prior", "10th percentile" = "p10",
                           "50th percentile" = "p50", "90th percentile" = "p90")
 
 grade_colors <- function(n) grDevices::colorRampPalette(grade_ramp)(n)
@@ -135,14 +170,16 @@ ui <- page_navbar(
           "scale (&eta;) parameters are. It then links Operational Condition Assessment (OCA) grades to",
           "surrogate ages, so an asset's current condition can be turned into a current and future PoF,",
           "and a sensitivity analysis shows how strongly those results depend on the Weibull parameters.",
+          "Each analysis tab also describes the selected asset group: its ID, asset types, examples and the prior",
+          "USACE Weibull model.",
           "Together, these tools support risk-informed asset management decisions where component failure",
           "data are scarce."
         ))),
       h4(class = "mt-4", "What each tab does"),
       tags$ul(
         tags$li(HTML("<b>Weibull Explorer:</b> adjust &beta; and &eta; interactively, see the cumulative PoF curve, and read off the PoF, reliability and B10 life at any age.")),
-        tags$li(HTML("<b>Expert Elicitation:</b> for each asset group, fit a Weibull curve to the experts' PoF estimates by nonlinear least squares, report &beta;, &eta; and R<sup>2</sup>, and resample up to 200 times (dropping experts and data points) to give the 10th, 50th and 90th percentiles of the parameters.")),
-        tags$li(HTML("<b>Surrogate Age Analysis:</b> set the D- and F- anchor ages as the ages at chosen PoF levels on the fitted curve, link every condition grade from A to CF to a surrogate age, and project unconditional and conditional PoF up to 50 years ahead.")),
+        tags$li(HTML("<b>Expert Elicitation:</b> for each asset group, fit a Weibull curve to the experts' PoF estimates by nonlinear least squares, report &beta;, &eta; and R<sup>2</sup>, resample up to 200 times (dropping experts and data points) to give the 10th, 50th and 90th percentiles of the parameters, and compare the results with the prior USACE Weibull model for the group.")),
+        tags$li(HTML("<b>Surrogate Age Analysis:</b> set the D- and F- anchor ages as the ages at chosen PoF levels on the fitted, percentile or prior USACE curve, link every condition grade from A to CF to a surrogate age, and project unconditional and conditional PoF up to 50 years ahead.")),
         tags$li(HTML("<b>Sensitivity Analysis:</b> sweep &beta; and &eta; across the range found by resampling, and summarize how conditional PoF responds for each condition grade over windows of 1, 3, 5, 10, 20 and 50 years."))
       ),
       h4(class = "mt-4", "Relevant resources"),
@@ -201,6 +238,9 @@ ui <- page_navbar(
                   placeholder = "ExpertElicitation.csv"),
         helpText("Optional. Leave blank to use the bundled data. ",
                  "Columns: Asset.Group, Expert, Time.years, Value (PoF, 0 to 1)."),
+        fileInput("desc_file", "Asset group descriptions (.csv)", accept = ".csv",
+                  placeholder = "AssetGroupDescriptions.csv"),
+        helpText("Optional. Columns: Asset.Group, ID, Weibull.Shape, Weibull.Scale, Asset.Type, Example."),
         selectInput("ee_group", "Asset group", choices = NULL),
         hr(),
         h5("Resampling"),
@@ -214,10 +254,13 @@ ui <- page_navbar(
         hr(),
         downloadButton("ee_download", "Download iterations (CSV)")
       ),
+      uiOutput("ee_group_card"),
       layout_column_wrap(
         width = 1 / 4,
-        value_box(HTML("Shape (&beta;)"), textOutput("ee_beta")),
-        value_box(HTML("Scale (&eta;, years)"), textOutput("ee_eta")),
+        value_box(HTML("Shape (&beta;)"), textOutput("ee_beta"),
+                  p(class = "small mb-0", textOutput("ee_beta_prior", inline = TRUE))),
+        value_box(HTML("Scale (&eta;, years)"), textOutput("ee_eta"),
+                  p(class = "small mb-0", textOutput("ee_eta_prior", inline = TRUE))),
         value_box(HTML("R<sup>2</sup> (PoF scale)"), textOutput("ee_r2")),
         value_box("Estimates used", textOutput("ee_n"))
       ),
@@ -226,7 +269,8 @@ ui <- page_navbar(
         plotlyOutput("ee_plot", height = "500px"),
         card_footer(HTML("Fit by nonlinear least squares on the PoF scale using all estimates for the group. ",
                          "Colored points and faint lines are individual experts; the shaded band is the ",
-                         "10th to 90th percentile PoF across resampling iterations."))
+                         "10th to 90th percentile PoF across resampling iterations; the dashed orange line is ",
+                         "the prior USACE Weibull model."))
       ),
       h4(class = "mt-3", "Parameter uncertainty from resampling"),
       layout_columns(
@@ -263,11 +307,13 @@ ui <- page_navbar(
         numericInput("sa_pd", "D- PoF level (%)", value = 63.2, min = 0.1, max = 99.9, step = 0.1),
         numericInput("sa_pf", "F- PoF level (%)", value = 99, min = 0.1, max = 99.99, step = 0.1),
         helpText("D- and F- are the ages at which the selected Weibull curve reaches these PoF levels. ",
-                 "Percentile parameters use the resampling settings on the Expert Elicitation tab."),
+                 "Percentile parameters use the resampling settings on the Expert Elicitation tab. ",
+                 "The prior USACE model comes from the asset group descriptions."),
         hr(),
         sliderInput("sa_years", "Years added to surrogate age", min = 0, max = 50, value = c(0, 50), step = 1),
         downloadButton("sa_download", "Download projections (CSV)")
       ),
+      uiOutput("sa_group_card"),
       layout_column_wrap(
         width = 1 / 4,
         value_box(HTML("Shape (&beta;)"), textOutput("sa_beta")),
@@ -324,6 +370,7 @@ ui <- page_navbar(
         hr(),
         downloadButton("sens_download", "Download all results (CSV)")
       ),
+      uiOutput("sens_group_card"),
       layout_column_wrap(
         width = 1 / 4,
         value_box(HTML("Baseline shape (&beta;)"), textOutput("sens_beta")),
@@ -331,6 +378,7 @@ ui <- page_navbar(
         value_box(HTML("&beta; sweep range"), textOutput("sens_beta_rng")),
         value_box(HTML("&eta; sweep range (years)"), textOutput("sens_eta_rng"))
       ),
+      uiOutput("sens_prior_note"),
       do.call(navset_card_tab, c(
         list(id = "sens_tabs"),
         list(nav_panel(
@@ -464,16 +512,44 @@ server <- function(input, output, session) {
     df
   })
 
-  observeEvent(ee_data(), {
+  # Asset group descriptions (ID, prior USACE Weibull, asset types, examples)
+  desc_data <- reactive({
+    path <- if (!is.null(input$desc_file)) input$desc_file$datapath else default_desc_path
+    if (!file.exists(path)) return(list())
+    tryCatch(read_asset_descriptions(path), error = function(e) {
+      showNotification(paste("Could not read the asset group descriptions:", conditionMessage(e)),
+                       type = "error", duration = 8)
+      list()
+    })
+  })
+  desc_for <- function(group) {
+    d <- desc_data()
+    if (!is.null(group) && group %in% names(d)) d[[group]] else NULL
+  }
+  prior_of <- function(group) {
+    d <- desc_for(group)
+    if (is.null(d) || !is.finite(d$prior_beta) || !is.finite(d$prior_eta)) NULL
+    else c(beta = d$prior_beta, eta = d$prior_eta)
+  }
+
+  # Group selectors: labelled "ID · name" and sorted by ID
+  observeEvent(list(ee_data(), desc_data()), {
     groups <- unique(ee_data()$Asset.Group)
-    sel <- if (isTRUE(input$ee_group %in% groups)) input$ee_group else groups[1]
-    updateSelectInput(session, "ee_group", choices = groups, selected = sel)
-    for (id in c("sa_group", "sens_group")) {
+    desc   <- desc_data()
+    ids    <- vapply(groups, function(g) if (g %in% names(desc)) desc[[g]]$id else NA_real_, numeric(1))
+    ord    <- order(is.na(ids), ids, groups)
+    groups <- groups[ord]; ids <- ids[ord]
+    choices <- stats::setNames(groups, ifelse(is.na(ids), groups, paste0(ids, " \u00b7 ", groups)))
+    for (id in c("ee_group", "sa_group", "sens_group")) {
       cur <- input[[id]]
-      updateSelectInput(session, id, choices = groups,
+      updateSelectInput(session, id, choices = choices,
                         selected = if (isTRUE(cur %in% groups)) cur else groups[1])
     }
   })
+
+  output$ee_group_card   <- renderUI({ req(input$ee_group);   group_card(input$ee_group,   desc_for(input$ee_group)) })
+  output$sa_group_card   <- renderUI({ req(input$sa_group);   group_card(input$sa_group,   desc_for(input$sa_group)) })
+  output$sens_group_card <- renderUI({ req(input$sens_group); group_card(input$sens_group, desc_for(input$sens_group)) })
 
   # Shared, cached analysis of one asset group (used by tabs 2, 3 and 4)
   ee_settings <- reactive(list(
@@ -513,8 +589,13 @@ server <- function(input, output, session) {
     res
   }
 
-  # Pick beta/eta from an analysis: best fit or 10th/50th/90th percentile
-  params_from <- function(res, src) {
+  # Pick beta/eta: best fit, prior USACE model, or 10th/50th/90th percentile
+  params_from <- function(res, src, group = NULL) {
+    if (identical(src, "prior")) {
+      pr <- prior_of(group)
+      validate(need(!is.null(pr), "No prior USACE Weibull parameters are available for this asset group."))
+      return(pr)
+    }
     i <- switch(src, p10 = 1, p50 = 2, p90 = 3, NA)
     if (is.na(i)) c(beta = res$fit$beta, eta = res$fit$eta)
     else c(beta = res$pcts$beta[i], eta = res$pcts$eta[i])
@@ -538,6 +619,13 @@ server <- function(input, output, session) {
   output$ee_beta <- renderText(sprintf("%.3f", ee_fit()$beta))
   output$ee_eta  <- renderText(sprintf("%.1f", ee_fit()$eta))
   output$ee_r2   <- renderText(sprintf("%.4f", ee_fit()$r_squared))
+  ee_prior <- reactive(prior_of(input$ee_group))
+  output$ee_beta_prior <- renderText({
+    pr <- ee_prior(); if (is.null(pr)) "Prior USACE: n/a" else sprintf("Prior USACE: %s", format(pr[["beta"]]))
+  })
+  output$ee_eta_prior <- renderText({
+    pr <- ee_prior(); if (is.null(pr)) "Prior USACE: n/a" else sprintf("Prior USACE: %s", format(pr[["eta"]]))
+  })
   output$ee_n    <- renderText({
     d <- ee_group_data()
     sprintf("%d (%d experts)", nrow(d), length(unique(d$Expert)))
@@ -573,6 +661,13 @@ server <- function(input, output, session) {
                   marker = list(color = cols[k], size = 9, line = list(color = "white", width = 1.5)),
                   opacity = 0.9,
                   hovertemplate = paste0(experts[k], "<br>t = %{x} yr<br>PoF = %{y:.1%}<extra></extra>"))
+    }
+    pr <- ee_prior()
+    if (!is.null(pr)) {
+      p <- p |>
+        add_lines(x = tg, y = weibull_cdf(tg, pr[["beta"]], pr[["eta"]]), name = "Prior USACE model",
+                  line = list(color = prior_color, width = 2.5, dash = "dash"),
+                  hovertemplate = "Prior USACE model<br>t = %{x:.1f} yr<br>PoF = %{y:.1%}<extra></extra>")
     }
     p |>
       add_lines(x = tg, y = weibull_cdf(tg, f$beta, f$eta), name = "Best fit (all data)",
@@ -634,6 +729,12 @@ server <- function(input, output, session) {
                   marker = list(symbol = "diamond", color = base_color, size = 13,
                                 line = list(color = "white", width = 1.5)),
                   hovertemplate = "Best fit<br>&beta; = %{x:.3f}<br>&eta; = %{y:.1f} yr<extra></extra>") |>
+      (\(pp) {
+        pr <- ee_prior()
+        if (is.null(pr)) pp else add_markers(pp, x = pr[["beta"]], y = pr[["eta"]], name = "Prior USACE model",
+          marker = list(symbol = "x", color = prior_color, size = 13, line = list(color = prior_color, width = 1)),
+          hovertemplate = "Prior USACE model<br>&beta; = %{x}<br>&eta; = %{y} yr<extra></extra>")
+      })() |>
       layout(
         xaxis = list(title = "Shape (&beta;)", gridcolor = "#eeeeee", zeroline = FALSE),
         yaxis = list(title = "Scale (&eta;, years)", gridcolor = "#eeeeee", zeroline = FALSE),
@@ -643,7 +744,13 @@ server <- function(input, output, session) {
       config(displaylogo = FALSE)
   })
 
-  param_hist <- function(v, best, pcs, label, fmt) {
+  param_hist <- function(v, best, pcs, label, fmt, prior = NULL) {
+    prior_shape <- if (is.null(prior)) list() else list(list(
+      type = "line", x0 = prior, x1 = prior, y0 = 0, y1 = 1, yref = "paper",
+      line = list(color = prior_color, width = 2, dash = "dash")))
+    prior_note <- if (is.null(prior)) list() else list(list(
+      x = prior, y = 0.80, yref = "paper", xanchor = "left", xshift = 4, showarrow = FALSE,
+      text = sprintf(paste0("Prior ", fmt), prior), font = list(size = 11, color = prior_color)))
     plot_ly() |>
       add_histogram(x = v, name = label, nbinsx = 30,
                     marker = list(color = curve_color, line = list(color = "white", width = 1)),
@@ -657,24 +764,28 @@ server <- function(input, output, session) {
           lapply(pcs, function(x) list(type = "line", x0 = x, x1 = x, y0 = 0, y1 = 1, yref = "paper",
                                        line = list(color = ref_color, dash = "dot", width = 1.5))),
           list(list(type = "line", x0 = best, x1 = best, y0 = 0, y1 = 1, yref = "paper",
-                    line = list(color = base_color, width = 2)))
+                    line = list(color = base_color, width = 2))),
+          prior_shape
         ),
         annotations = c(
           lapply(seq_along(pcs), function(i) list(
             x = pcs[i], y = 1, yref = "paper", yanchor = "bottom", showarrow = FALSE,
             text = c("P10", "P50", "P90")[i], font = list(size = 11, color = "#555"))),
           list(list(x = best, y = 0.92, yref = "paper", xanchor = "left", xshift = 4, showarrow = FALSE,
-                    text = sprintf(paste0("Best fit ", fmt), best), font = list(size = 11, color = base_color)))
+                    text = sprintf(paste0("Best fit ", fmt), best), font = list(size = 11, color = base_color))),
+          prior_note
         )
       ) |>
       config(displaylogo = FALSE)
   }
 
   output$ee_hist_beta <- renderPlotly(
-    param_hist(ee_ok()$beta, ee_fit()$beta, ee_pcts()$beta, "Shape (&beta;)", "%.3f")
+    param_hist(ee_ok()$beta, ee_fit()$beta, ee_pcts()$beta, "Shape (&beta;)", "%.3f",
+               prior = if (is.null(ee_prior())) NULL else ee_prior()[["beta"]])
   )
   output$ee_hist_eta <- renderPlotly(
-    param_hist(ee_ok()$eta, ee_fit()$eta, ee_pcts()$eta, "Scale (&eta;, years)", "%.1f")
+    param_hist(ee_ok()$eta, ee_fit()$eta, ee_pcts()$eta, "Scale (&eta;, years)", "%.1f",
+               prior = if (is.null(ee_prior())) NULL else ee_prior()[["eta"]])
   )
 
   output$ee_download <- downloadHandler(
@@ -690,7 +801,7 @@ server <- function(input, output, session) {
   # ===== Tab 3: Surrogate Age Analysis ====================================
   sa_params <- reactive({
     req(input$sa_group)
-    params_from(ee_analyze(input$sa_group), input$sa_src)
+    params_from(ee_analyze(input$sa_group), input$sa_src, input$sa_group)
   })
   sa_anchor <- reactive(anchors_from(sa_params(), input$sa_pd, input$sa_pf))
   sa_table  <- reactive(surrogate_age_table(sa_anchor()[["d_minus"]], sa_anchor()[["f_minus"]]))
@@ -794,7 +905,7 @@ server <- function(input, output, session) {
 
   # ===== Tab 4: Sensitivity Analysis ======================================
   sens_ee <- reactive({ req(input$sens_group); ee_analyze(input$sens_group) })
-  sens_params <- reactive(params_from(sens_ee(), input$sens_src))
+  sens_params <- reactive(params_from(sens_ee(), input$sens_src, input$sens_group))
   sens_anchor <- reactive(anchors_from(sens_params(), input$sens_pd, input$sens_pf))
   sens_ages   <- reactive(surrogate_age_table(sens_anchor()[["d_minus"]], sens_anchor()[["f_minus"]]))
 
@@ -814,6 +925,19 @@ server <- function(input, output, session) {
     rg <- sens_ranges()
     sensitivity_run(tb$age, tb$grade, pr[["beta"]], pr[["eta"]],
                     beta_range = rg$beta, eta_range = rg$eta, windows = sens_windows)
+  })
+
+  output$sens_prior_note <- renderUI({
+    pr <- prior_of(input$sens_group)
+    if (is.null(pr)) return(NULL)
+    rg <- sens_ranges()
+    outside <- c(beta = pr[["beta"]] < rg$beta[1] || pr[["beta"]] > rg$beta[2],
+                 eta  = pr[["eta"]]  < rg$eta[1]  || pr[["eta"]]  > rg$eta[2])
+    msg <- sprintf("Prior USACE model: &beta; = %s (%s the swept range), &eta; = %s yr (%s the swept range).",
+                   format(pr[["beta"]]), if (outside[["beta"]]) "<b>outside</b>" else "inside",
+                   format(pr[["eta"]]),  if (outside[["eta"]])  "<b>outside</b>" else "inside")
+    div(class = paste("alert py-2 px-3 small mb-3", if (any(outside)) "alert-warning" else "alert-light border"),
+        HTML(msg))
   })
 
   output$sens_beta     <- renderText(sprintf("%.3f", sens_params()[["beta"]]))

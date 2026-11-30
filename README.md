@@ -17,10 +17,13 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
    - plots the best-fit curve with each expert's estimates, plus an optional 10th–90th percentile PoF band
    - brackets parameter uncertainty with up to **200 resampling iterations** (fixed seed). Each iteration drops 1–2 experts at random, then a random share of the remaining points (20% by default), and refits.
    - reports the 10th, 50th and 90th percentiles of β and η, with a β–η scatter and histograms of the iterations
+   - compares the results with the **prior USACE Weibull model**: the prior values appear under the β and η boxes, as a dashed curve on the fit plot, as a marker on the β–η scatter and as lines on the histograms
    - lets you download the iteration results as a CSV
 
+   On the Expert Elicitation, Surrogate Age and Sensitivity tabs, an **asset group card** shows the group's ID, the prior USACE Weibull parameters, its asset types, and an expandable list of examples. The asset group drop-downs are labeled "ID · name" and sorted by ID.
+
    The Surrogate Age and Sensitivity tabs use the same fits and resampling settings (computed once for each group and reused).
-3. **Surrogate Age Analysis.** Pick an asset group from the expert-elicitation data and a parameter source: the best fit, or the 10th, 50th or 90th percentile from tab 2.
+3. **Surrogate Age Analysis.** Pick an asset group from the expert-elicitation data and a parameter source: the best fit, the prior USACE model, or the 10th, 50th or 90th percentile from tab 2.
    - **D-** is the age at which that curve reaches a chosen PoF (default 63.2%, so D- = η).
    - **F-** is the age at a higher PoF (default 99%).
    - A table links each condition grade to its surrogate age using fixed relationships:
@@ -38,6 +41,7 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
 4. **Sensitivity Analysis.** A one-at-a-time sensitivity analysis of **conditional PoF** for an asset group you select, with its own choice of baseline parameters and D-/F- levels.
    - β is swept across its **minimum–maximum** range from the tab 2 resampling (or its 10th–90th percentile range) in 41 steps plus the baseline, with η at baseline. η is then swept the same way, with β at baseline.
    - Surrogate ages stay fixed at their baseline values.
+   - The baseline can also be the prior USACE model, and a note shows whether the prior β and η fall inside the swept ranges.
    - Results cover six separate windows (1, 3, 5, 10, 20 and 50 years):
      - an **All windows** grid of range charts
      - one sub-tab per window, with a range chart by grade, response curves and a summary table
@@ -47,6 +51,8 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
 
 `data/ExpertElicitation.csv` holds expert PoF estimates for 31 asset groups (6 experts × 5 times each), with the columns `Asset.Group`, `Expert`, `Time.years` and `Value` (PoF from 0 to 1). You can upload a replacement with the same columns on the Expert Elicitation tab.
 
+
+`data/AssetGroupDescriptions.csv` describes each asset group with the columns `Asset.Group`, `ID`, `Weibull.Shape` and `Weibull.Scale` (the prior USACE model), `Asset.Type` and `Example`. A few typos in the examples were corrected (for example "Anchroages" → "Anchorages" and "Hosting" → "Hoisting"). You can upload a replacement on the Expert Elicitation tab.
 
 ## Deployment (GitHub Pages)
 
@@ -74,6 +80,7 @@ R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, condition-to
                          # PoF projection, sensitivity sweep and summary,
                          # NLS fit and resampling for expert elicitation
 data/ExpertElicitation.csv
+data/AssetGroupDescriptions.csv
 reports/                 # PDF copies of the reports cited on the Home tab
 .github/workflows/deploy-shinylive.yml
 ```

@@ -1,0 +1,305 @@
+Asset.Group,ID,Weibull.Shape,Weibull.Scale,Asset.Type,Example
+Building A,1,3.5,114,Basic Structure,Brick
+Building A,1,3.5,114,Basic Structure,Masonry
+Building A,1,3.5,114,Basic Structure,Wood Framing
+Building A,1,3.5,114,Basic Structure,Roof Structure
+Building A,1,3.5,114,Basic Structure,Waterproofing
+Building A,1,3.5,114,Basic Structure,Flooring
+Building A,1,3.5,114,Basic Structure,Stairs
+Building B,2,3,25,Roofs,Shingled
+Building B,2,3,25,Roofs,Flat - EPDM
+Building B,2,3,25,Roofs,Flat - Builtup
+Building B,2,3,25,Roofs,Standing Seam Metal
+Building B,2,3,25,Roofs,Flashing
+Building B,2,3,25,Appurtenant Features,Windows
+Building B,2,3,25,Appurtenant Features,Doors
+Building B,2,3,25,Appurtenant Features,Garage Doors
+Concrete A,3,4,156,Lock Sections,Lock Walls
+Concrete A,3,4,156,Lock Sections,Chamber Floors
+Concrete A,3,4,156,Lock Sections,Gate Sills
+Concrete A,3,4,156,Lock Sections,Guard Walls
+Concrete A,3,4,156,Lock Sections,Guide Walls
+Concrete A,3,4,156,Lock Sections,Pier Walls
+Concrete A,3,4,156,Lock Sections,Bridge Piers (Non-Immersed)
+Concrete A,3,4,156,Dam Spillway Sections,Gated Spillways
+Concrete A,3,4,156,Dam Spillway Sections,Non-Gated Spillways
+Concrete A,3,4,156,Dam Spillway Sections,Weirs
+Concrete A,3,4,156,Dam Spillway Sections,Dam Abutments
+Concrete A,3,4,156,Dam Spillway Sections,Dam Piers
+Concrete A,3,4,156,Dam Spillway Sections,Building Foundations
+Concrete B,4,2.9,75,Immersed Concrete Sections,Concrete Mooring Piers
+Concrete B,4,2.9,75,Immersed Concrete Sections,Immersed Bridge Piers
+Concrete B,4,2.9,75,Immersed Concrete Sections,Fish Ladders
+Concrete B,4,2.9,75,Immersed Concrete Sections,Fish Barriers
+Concrete B,4,2.9,75,Immersed Concrete Sections,Culverts
+Concrete B,4,2.9,75,Immersed Concrete Sections,Flumes
+Concrete B,4,2.9,75,Immersed Concrete Sections,Penstocks
+Concrete B,4,2.9,75,Dam Apron and Stilling Basin,Dam Apron
+Concrete B,4,2.9,75,Dam Apron and Stilling Basin,Stilling Basin Structure
+Concrete B,4,2.9,75,Energy Dissipation Structures,Baffle Blocks
+Concrete B,4,2.9,75,Energy Dissipation Structures,Ice Breakers
+Concrete B,4,2.9,75,Energy Dissipation Structures,End Sills
+Concrete B,4,2.9,75,Energy Dissipation Structures,Training Walls
+Concrete C,5,3,71,Misc. Concrete Sections,Stairways
+Concrete C,5,3,71,Misc. Concrete Sections,Platforms
+Concrete C,5,3,71,Misc. Concrete Sections,Sidewalks
+Concrete C,5,3,71,Misc. Concrete Sections,Curbs
+Concrete C,5,3,71,Misc. Concrete Sections,Retaining Walls
+Concrete C,5,3,71,Misc. Concrete Sections,Esplanade & Slope Paving
+Concrete C,5,3,71,Misc. Concrete Sections,Ramps
+Controls A,6,3.3,35.5,Electric Controls,Controllers
+Controls A,6,3.3,35.5,Electric Controls,Control Panels
+Controls A,6,3.3,35.5,Electric Controls,Control Relays
+Controls A,6,3.3,35.5,Electric Controls,Solenoids
+Controls A,6,3.3,35.5,Electric Controls,Control Cable
+Controls A,6,3.3,35.5,Limit Switches and Position Indicators,Stop Control Switches
+Controls A,6,3.3,35.5,Limit Switches and Position Indicators,Safety Control Switches
+Controls A,6,3.3,35.5,Limit Switches and Position Indicators,Position Indicators
+Controls A,6,3.3,35.5,Limit Switches and Position Indicators,Position Gages/Displays
+Controls A,6,3.3,35.5,Limit Switches and Position Indicators,Position Recorders
+Controls B,7,3,20,PLC Systems,HMI/PC Hardware
+Controls B,7,3,20,PLC Systems,Software
+Controls B,7,3,20,PLC Systems,Control Cable
+Controls B,7,3,20,PLC Systems,Power Cable
+Controls B,7,3,20,PLC Systems,Panel Cabinets
+Controls B,7,3,20,PLC Systems,I/O racks
+Controls B,7,3,20,PLC Systems,Displays
+Controls B,7,3,20,PLC Systems,Alarms
+Controls B,7,3,20,SCADA,Communication Infrastructure
+Controls B,7,3,20,SCADA,Remote Terminal Units
+Controls B,7,3,20,SCADA,Controllers
+Controls B,7,3,20,SCADA,Power Cable
+Controls B,7,3,20,SCADA,Communication Cable
+Controls B,7,3,20,SCADA,Panel Cabinets
+Controls B,7,3,20,SCADA,Supervisory PC Based Hardware
+Controls B,7,3,20,SCADA,Software
+Controls B,7,3,20,SCADA,I/O Devices
+Controls B,7,3,20,SCADA,Displays
+Controls B,7,3,20,SCADA,Alarms
+Controls B,7,3,20,Integrated Interlock Systems,Control Panels
+Controls B,7,3,20,Integrated Interlock Systems,Displays/Indicators
+Controls B,7,3,20,Integrated Interlock Systems,Control Cable
+Controls B,7,3,20,Integrated Interlock Systems,Communication Cable
+Controls B,7,3,20,Integrated Interlock Systems,By-Pass Switches
+Controls B,7,3,20,Integrated Interlock Systems,Interlocking Devices
+Controls B,7,3,20,Misc. Solid State Controls,Photo-optic Controls
+Controls B,7,3,20,Misc. Solid State Controls,Transfer Switches
+Cranes and Hoists A,8,3,71,Mobile Work Cranes,Hydraulic Cranes
+Cranes and Hoists A,8,3,71,Mobile Work Cranes,Lattice Cranes
+Cranes and Hoists A,8,3,71,Mobile Work Cranes,Gantry Cranes
+Cranes and Hoists A,8,3,71,Auxiliary Cranes,Piggyback Cranes
+Cranes and Hoists A,8,3,71,Auxiliary Cranes,Jibs (Crane Mounted)
+Cranes and Hoists A,8,3,71,Closure Hoisting Systems,Emergency Closure Systems
+Cranes and Hoists A,8,3,71,Light Lifting Equipment,Jib Cranes (Platform Mounted)
+Cranes and Hoists A,8,3,71,Light Lifting Equipment,Light Hoists
+Cranes and Hoists A,8,3,71,Light Lifting Equipment,Lifting Beams
+Cranes and Hoists A,8,3,71,Light Lifting Equipment,A-Frames (Portable)
+Cranes and Hoists A,8,3,71,Elevators,Car
+Cranes and Hoists A,8,3,71,Elevators,Hoisting Equipment
+Cranes and Hoists A,8,3,71,Elevators,Controls
+Cranes and Hoists A,8,3,71,Elevators,Support Structure
+Cranes and Hoists B,9,5.5,39,Mobile Work Cranes,Hydraulic Cranes
+Cranes and Hoists B,9,5.5,39,Mobile Work Cranes,Lattice Cranes
+Cranes and Hoists B,9,5.5,39,Mobile Work Cranes,Gantry Cranes
+Cranes and Hoists B,9,5.5,39,Auxiliary Cranes,Piggyback Cranes
+Cranes and Hoists B,9,5.5,39,Auxiliary Cranes,Jibs (Crane Mounted)
+Cranes and Hoists B,9,5.5,39,Closure Hoisting Systems,Emergency Closure Systems
+Cranes and Hoists B,9,5.5,39,Light Lifting Equipment,Jib Cranes (Platform Mounted)
+Cranes and Hoists B,9,5.5,39,Light Lifting Equipment,Light Hoists
+Cranes and Hoists B,9,5.5,39,Light Lifting Equipment,Lifting Beams
+Cranes and Hoists B,9,5.5,39,Light Lifting Equipment,A-Frames (Portable)
+Cranes and Hoists B,9,5.5,39,Elevators,Car
+Cranes and Hoists B,9,5.5,39,Elevators,Hoisting Equipment
+Cranes and Hoists B,9,5.5,39,Elevators,Controls
+Cranes and Hoists B,9,5.5,39,Elevators,Support Structure
+Earthen A,10,2.9,230,Compacted Dam Embankment Sections,Compacted Dam Embankment
+Earthen A,10,2.9,230,Compacted Dam Embankment Sections,Seepage Cut Off
+Earthen A,10,2.9,230,Compacted Dam Embankment Sections,Foundation
+Earthen A,10,2.9,230,Compacted Dam Embankment Sections,Drainage Systems
+Earthen A,10,2.9,230,Levee and Dike Embankment Sections,Compacted Levee Embankments
+Earthen A,10,2.9,230,Levee and Dike Embankment Sections,Compacted Dike Embankments
+Earthen A,10,2.9,230,Levee and Dike Embankment Sections,Seepage Cut Off
+Earthen A,10,2.9,230,Levee and Dike Embankment Sections,Foundation
+Earthen A,10,2.9,230,Levee and Dike Embankment Sections,Drainage Systems
+Electrical A,11,4.7,47,Service Entrance Equipment,Service Transformers (Project Owned)
+Electrical A,11,4.7,47,Service Entrance Equipment,Switchgears
+Electrical A,11,4.7,47,Service Entrance Equipment,Motor Control Centers
+Electrical A,11,4.7,47,Service Entrance Equipment,Switchboards
+Electrical A,11,4.7,47,Service Entrance Equipment,Service Panels
+Electrical A,11,4.7,47,Service Entrance Equipment,Voltage Regulators
+Electrical A,11,4.7,47,Service Entrance Equipment,Power Factor Correction Capacitors
+Electrical A,11,4.7,47,Service Entrance Equipment,Main Disconnects
+Electrical A,11,4.7,47,Service Entrance Equipment,Substations (project owned)
+Electrical A,11,4.7,47,Service Entrance Equipment,Main Breakers
+Electrical A,11,4.7,47,Service Entrance Equipment,Protective Relays
+Electrical A,11,4.7,47,Main Power Feeders,Medium Voltage Feeder (>600V)
+Electrical A,11,4.7,47,Main Power Feeders,Low Voltage Feeder (<600V)
+Electrical A,11,4.7,47,Power Distribution Systems,Panelboards (Operating Equipment)
+Electrical A,11,4.7,47,Power Distribution Systems,Panelboards (Lighting)
+Electrical A,11,4.7,47,Power Distribution Systems,Control Transformers
+Electrical A,11,4.7,47,Power Distribution Systems,Disconnects
+Electrical A,11,4.7,47,Power Distribution Systems,Breakers
+Electrical A,11,4.7,47,Power Distribution Systems,Fuses
+Electrical A,11,4.7,47,"Conduits, Cable Trays and Supports",Conduits
+Electrical A,11,4.7,47,"Conduits, Cable Trays and Supports",Cable Trays
+Electrical A,11,4.7,47,"Conduits, Cable Trays and Supports",Cable Supports
+Electrical B,12,2.9,45,Operating - Electric,Electric Motors
+Electrical B,12,2.9,45,Operating - Electric,Electric Brakes
+Electrical B,12,2.9,45,Operating - Electric,Motor Starters
+Electrical B,12,2.9,45,Operating - Electric,Speed Drives
+Electrical B,12,2.9,45,Operating - Electric,Contactors
+Electrical B,12,2.9,45,Operating - Electric,Control Relays
+Electrical C,13,4.5,43,Lighting,Light Fixtures
+Electrical C,13,4.5,43,Lighting,Power Cable
+Electrical D,14,4.5,33,Emergency Power System,Generator Set
+Electrical D,14,4.5,33,Emergency Power System,Manual Transfer Switches
+Electrical D,14,4.5,33,Emergency Power System,Generator Fueling System
+Electrical E,15,3.5,82,Grounding,Ground Mats
+Electrical E,15,3.5,82,Grounding,Lightning Protection
+In-River Structures A,16,3.5,158,Flow Control Features,Submerged Dikes
+In-River Structures A,16,3.5,158,Flow Control Features,Emerged Dikes
+In-River Structures A,16,3.5,158,Flow Control Features,Wing Dams
+In-River Structures A,16,3.5,158,Flow Control Features,Jetties
+In-River Structures A,16,3.5,158,Flow Control Features,Groins
+In-River Structures A,16,3.5,158,Shoreline Protection,Armor Stones
+In-River Structures A,16,3.5,158,Shoreline Protection,Filter Stones
+In-River Structures A,16,3.5,158,Shoreline Protection,Concrete Mattresses
+In-River Structures A,16,3.5,158,Shoreline Protection,Gabions
+In-River Structures A,16,3.5,158,Shoreline Protection,Concrete Slabs
+In-River Structures A,16,3.5,158,Shoreline Protection,Engineered Vegetative Covers
+In-River Structures A,16,3.5,158,Scour Protection,Concrete Mattresses
+In-River Structures A,16,3.5,158,Scour Protection,Derrick Stone
+In-River Structures A,16,3.5,158,Scour Protection,Filter Stone
+In-River Structures B,17,3,65,Mooring Facilities,Mooring Cells
+In-River Structures B,17,3,65,Mooring Facilities,Mooring Piers
+In-River Structures B,17,3,65,Mooring Facilities,Mooring Dolphins
+In-River Structures B,17,3,65,Mooring Facilities,Mooring Buoys
+In-River Structures B,17,3,65,Mooring Facilities,Turning Cells
+In-River Structures B,17,3,65,Mooring Facilities,Protection Cells
+In-River Structures B,17,3,65,Docks and Wharfs,Fixed Docks
+In-River Structures B,17,3,65,Docks and Wharfs,Floating Docks
+In-River Structures B,17,3,65,Docks and Wharfs,Dry Docks
+In-River Structures B,17,3,65,Docks and Wharfs,Wharfs
+In-River Structures B,17,3,65,Docks and Wharfs,Bulkheads
+In-River Structures B,17,3,65,Docks and Wharfs,Safe Harbors
+In-River Structures B,17,3,65,Docks and Wharfs,Boat Ramps
+Metals A,18,3.5,84,Lock Gates,Girders
+Metals A,18,3.5,84,Lock Gates,Plates
+Metals A,18,3.5,84,Lock Gates,Connections
+Metals A,18,3.5,84,Lock Gates,Skin Plates
+Metals A,18,3.5,84,Lock Gates,Beams
+Metals A,18,3.5,84,Lock Gates,Posts
+Metals A,18,3.5,84,Lock Gates,Diagonals
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Plates
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Connections
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Skin Plates
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Beams
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Posts
+Metals A,18,3.5,84,Lock Filling and Empty Valves,Diagonals
+Metals B,19,3.8,85,Dam Gates,Girders
+Metals B,19,3.8,85,Dam Gates,Plates
+Metals B,19,3.8,85,Dam Gates,Connections
+Metals B,19,3.8,85,Dam Gates,Skin Plates
+Metals B,19,3.8,85,Dam Gates,Beams
+Metals B,19,3.8,85,Dam Gates,Posts
+Metals B,19,3.8,85,Dam Gates,Diagonals
+Metals B,19,3.8,85,Emergency Closures,Plates
+Metals B,19,3.8,85,Emergency Closures,Connections
+Metals B,19,3.8,85,Emergency Closures,Skin Plates
+Metals B,19,3.8,85,Emergency Closures,Beams
+Metals B,19,3.8,85,Emergency Closures,Posts
+Metals B,19,3.8,85,Emergency Closures,Diagonals
+Metals B,19,3.8,85,Maintenance Closures,Plates
+Metals B,19,3.8,85,Maintenance Closures,Connections
+Metals B,19,3.8,85,Maintenance Closures,Skin Plates
+Metals B,19,3.8,85,Maintenance Closures,Beams
+Metals B,19,3.8,85,Maintenance Closures,Posts
+Metals B,19,3.8,85,Maintenance Closures,Diagonals
+Metals B,19,3.8,85,Lifting Apparatus,Lifting Beams
+Metals B,19,3.8,85,Lifting Apparatus,Lifting Frames
+Metals C,20,3.8,115,Bridges - Locks and Dams,Service Bridges
+Metals C,20,3.8,115,Bridges - Locks and Dams,Vehicular Bridges
+Metals C,20,3.8,115,Bridges - Locks and Dams,Pedestrian Bridges
+Metals C,20,3.8,115,Bridges - Locks and Dams,Utility Bridges
+Metals D,21,3.7,43,Armor and Protection Features,Wall Armor
+Metals D,21,3.7,43,Armor and Protection Features,Corner Protection Steel
+Metals D,21,3.7,43,Armor and Protection Features,Steel Fenders
+Metals D,21,3.7,43,Armor and Protection Features,Slot Filler Plates (Bulkheads)
+Metals D,21,3.7,43,Armor and Protection Features,Trash Racks/Debris Screens
+Metals D,21,3.7,43,Safety Features,Gratings
+Metals D,21,3.7,43,Safety Features,Cover Plates
+Metals D,21,3.7,43,Safety Features,Handrail
+Metals D,21,3.7,43,Safety Features,Safety Rail
+Metals D,21,3.7,43,Misc. Features,Light Standards
+Metals D,21,3.7,43,Misc. Features,Light Supports
+Metals E,22,4.3,91,Anchorages and Supports,Embedded Anchorages
+Metals E,22,4.3,91,Anchorages and Supports,Anchorage Bars
+Metals E,22,4.3,91,Anchorages and Supports,Anchorage Pins
+Metals E,22,4.3,91,Anchorages and Supports,Post Tension Anchorages
+Operating Equipment A,23,4.1,60,Mechanical,Gears
+Operating Equipment A,23,4.1,60,Mechanical,Gear Boxes
+Operating Equipment A,23,4.1,60,Mechanical,Linkages
+Operating Equipment A,23,4.1,60,Mechanical,Clutches
+Operating Equipment A,23,4.1,60,Mechanical,Sprockets
+Operating Equipment A,23,4.1,60,Mechanical,Couplings
+Operating Equipment A,23,4.1,60,Mechanical,Guides
+Operating Equipment A,23,4.1,60,Mechanical,Sheaves
+Operating Equipment A,23,4.1,60,Mechanical,Struts
+Operating Equipment A,23,4.1,60,Mechanical,Torque Tubes
+Operating Equipment A,23,4.1,60,Mechanical,Connecting Shafts
+Operating Equipment A,23,4.1,60,Mechanical,Rotating Shafts
+Operating Equipment A,23,4.1,60,Structural/Mechanical,Pintles
+Operating Equipment A,23,4.1,60,Structural/Mechanical,Quoins
+Operating Equipment A,23,4.1,60,Structural/Mechanical,Contact Blocks
+Operating Equipment B,24,3.4,35,Mechanical,Brakes
+Operating Equipment B,24,3.4,35,Mechanical,Bearings
+Operating Equipment B,24,3.4,35,Mechanical,Bushings
+Operating Equipment B,24,3.4,35,Mechanical,Pins
+Operating Equipment B,24,3.4,35,Mechanical,Springs
+Operating Equipment C,25,3.4,51,Hydraulic,Hyd. Cylinders
+Operating Equipment C,25,3.4,51,Hydraulic,Hyd. Motors
+Operating Equipment C,25,3.4,51,Hydraulic,Hyd. Pumps
+Operating Equipment C,25,3.4,51,Hydraulic,Hyd. Power Units
+Operating Equipment C,25,3.4,51,Hydraulic,Flow Control Valves
+Operating Equipment C,25,3.4,51,Hydraulic,Valves
+Operating Equipment C,25,3.4,51,Hydraulic,Hyd. Reservoirs
+Operating Equipment C,25,3.4,51,Hydraulic,Accumulators
+Operating Equipment C,25,3.4,51,Water Driven Hydraulic,Control Gates/Wickets
+Operating Equipment C,25,3.4,51,Water Driven Hydraulic,Turbine
+Operating Equipment C,25,3.4,51,Water Driven Hydraulic,Pump
+Operating Equipment C,25,3.4,51,Misc. Hydraulic Equipment,Filters
+Operating Equipment C,25,3.4,51,Misc. Hydraulic Equipment,Hyd. Piping
+Operating Equipment C,25,3.4,51,Misc. Hydraulic Equipment,Hyd. Hosing
+Operating Equipment D,26,3.3,35.5,Water Pumps,Dewatering Pumps
+Operating Equipment D,26,3.3,35.5,Water Pumps,Raw Water Pumps
+Operating Equipment D,26,3.3,35.5,Water Pumps,Sump Pumps
+Operating Equipment E,27,3.6,31,Compressed Air,Air Compressors
+Operating Equipment E,27,3.6,31,Compressed Air,Air Dryers
+Operating Equipment E,27,3.6,31,Compressed Air,Valves
+Operating Equipment E,27,3.6,31,Compressed Air,Regulators
+Operating Equipment E,27,3.6,31,Compressed Air,Gauges
+Operating Equipment E,27,3.6,31,Steam System,Boilers
+Operating Equipment E,27,3.6,31,Steam System,Water Intakes
+Operating Equipment E,27,3.6,31,Steam System,Valves
+Operating Equipment E,27,3.6,31,Steam System,Gages
+Operating Equipment E,27,3.6,31,Steam System,Controls
+Operating Equipment F,28,3.9,46,Misc.,Seals
+Operating Equipment F,28,3.9,46,Misc.,Fenders
+Operating Equipment F,28,3.9,46,Misc.,Cathodic Protection Systems
+Operating Equipment F,28,3.9,46,Misc.,Dogging Mechanisms
+Operating Equipment F,28,3.9,46,Misc.,Automatic Lubrication Systems
+Paved Features,29,3.4,39,Roads and Parking Areas,Embankments
+Paved Features,29,3.4,39,Roads and Parking Areas,Paving
+Paved Features,29,3.4,39,Roads and Parking Areas,Drainage Systems
+Paved Features,29,3.4,39,Roads and Parking Areas,Guide Rail
+Paved Features,29,3.4,39,Storage Yards and Work Yards,
+Security A,30,2.6,19,Perimeter Security and Controlled Entry,Intrusion Detection Systems
+Security A,30,2.6,19,Perimeter Security and Controlled Entry,Alarms
+Security A,30,2.6,19,Perimeter Security and Controlled Entry,Automated Entry Systems
+Security A,30,2.6,19,Building Entry and Alarm Systems,Intrusion Detection Systems
+Security A,30,2.6,19,Building Entry and Alarm Systems,Alarms
+Security A,30,2.6,19,Building Entry and Alarm Systems,Automated Entry Systems
+Security B,31,3,48,Gates and Fences,Fencing
+Security B,31,3,48,Gates and Fences,Entry Gates
+Security B,31,3,48,Gates and Fences,Deterrent Features
+Security B,31,3,48,Signs,Security Signs
