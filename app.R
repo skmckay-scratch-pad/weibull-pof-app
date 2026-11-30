@@ -1,5 +1,6 @@
 # Infrastructure Probability of Failure (PoF) - Weibull Curves
 # ---------------------------------------------------------------------------
+# Home                             - purpose, tab guide and relevant resources
 # Tab 1: Weibull Explorer          - interactively explore a 2-parameter Weibull
 # Tab 2: Expert Elicitation        - fit Weibull to expert PoF estimates (NLS) and
 #                                    bracket parameter uncertainty by resampling
@@ -17,6 +18,41 @@ library(DT)
 source(file.path("R", "weibull_functions.R"), local = TRUE)
 
 default_ee_path   <- file.path("data", "ExpertElicitation.csv")
+
+# Repository and bundled reports (served from GitHub so they are not bundled
+# into the browser-based Shinylive app)
+repo_url    <- "https://github.com/skmckay-scratch-pad/weibull-pof-app"
+report_link <- function(file) paste0(repo_url, "/raw/main/reports/", file)
+
+resources <- list(
+  list(cite = "Ayyub, B. M. 2000. <i>Methods for Expert-Opinion Elicitation of Probabilities and Consequences for Corps Facilities.</i> IWR Report 00-R-10. Alexandria, VA: US Army Corps of Engineers, Institute for Water Resources.",
+       file = "Ayyub_2000_IWR_00-R-10.pdf", url = NULL, url_label = NULL),
+  list(cite = "Ayyub, B. M. 2001. <i>A Practical Guide on Conducting Expert-Opinion Elicitation of Probabilities and Consequences for Corps Facilities.</i> IWR Report 01-R-01. Alexandria, VA: US Army Corps of Engineers, Institute for Water Resources.",
+       file = "Ayyub_2001_IWR_01-R-01.pdf", url = NULL, url_label = NULL),
+  list(cite = "Ayyub, B. M., A. N. Blair, and R. C. Patev. 2002. <i>Expert-Opinion Elicitation for the Risk Analysis of Design-Improvement Alternatives to the Lindy Claiborne Boggs Lock and Dam.</i> ERDC/ITL TR-02-2. Vicksburg, MS: US Army Engineer Research and Development Center.",
+       file = "Ayyub_et_al_2002_ERDC-ITL_TR-02-2.pdf",
+       url = "https://apps.dtic.mil/sti/pdfs/ADA411314.pdf", url_label = "DTIC"),
+  list(cite = "Patev, R. C., D. L. Buccini, J. W. Bartek, and S. D. Foltz. 2013. <i>Improved Reliability Models for Mechanical and Electrical Components at Navigation Lock and Dam and Flood Risk Management Facilities.</i> ERDC/CERL TR-13-4. Champaign, IL: US Army Engineer Research and Development Center.",
+       file = "Patev_et_al_2013_ERDC-CERL_TR-13-4.pdf",
+       url = "https://apps.dtic.mil/sti/pdfs/ADA582967.pdf", url_label = "DTIC"),
+  list(cite = "US Army Corps of Engineers. 2025. <i>Mechanical and Electrical Reliability Models for Major Rehabilitation Evaluation Reports.</i> Engineering and Construction Bulletin 2025-5, Rev. 1. Washington, DC: Headquarters, US Army Corps of Engineers (CECW-EC).",
+       file = "USACE_2025_ECB_2025-5_Rev1.pdf",
+       url = "https://www.wbdg.org/FFC/ARMYCOE/COEECB/ecb_2025_5_rev_1.pdf", url_label = "WBDG"),
+  list(cite = "Schultz, M. T., G. Nikabou, and B. Bauer. 2026. <i>Estimating Component Probability of Failure at USACE Civil Works Facilities for Asset Management.</i> ERDC TR-26-4. Vicksburg, MS: US Army Engineer Research and Development Center.",
+       file = "Schultz_et_al_2026_ERDC_TR-26-4.pdf",
+       url = "https://dx.doi.org/10.21079/11681/50067", url_label = "doi:10.21079/11681/50067"),
+  list(cite = "Schultz, M. T., G. Nikabou, K. F. Chambers, and B. M. Bauer. 2026. <i>Probability of Failure Models and Covariates for Components of a Miter Gate Operating System.</i> ERDC TR-26-24. Vicksburg, MS: US Army Engineer Research and Development Center.",
+       file = "Schultz_et_al_2026_ERDC_TR-26-24.pdf", url = NULL, url_label = NULL)
+)
+
+resource_item <- function(r) {
+  links <- list(tags$a(href = report_link(r$file), target = "_blank", rel = "noopener", "PDF"))
+  if (!is.null(r$url)) {
+    links <- c(links, list(" \u00b7 ",
+                           tags$a(href = r$url, target = "_blank", rel = "noopener", r$url_label)))
+  }
+  tags$li(class = "mb-2", HTML(r$cite), " [", links, "]")
+}
 
 # Palette -------------------------------------------------------------------
 # Ordinal blue ramp for condition grades (best = lighter, worst = darker)
@@ -82,6 +118,41 @@ ui <- page_navbar(
   title = "Weibull PoF",
   theme = bs_theme(version = 5, primary = curve_color),
   fillable = FALSE,
+
+  # ---- Home ----
+  nav_panel(
+    "Home",
+    div(
+      class = "container-lg py-3",
+      style = "max-width: 960px;",
+      h2("Weibull Curves for Probability of Failure"),
+      p(class = "lead",
+        HTML(paste(
+          "This app estimates and explores the probability of failure (PoF) of infrastructure components at",
+          "US Army Corps of Engineers (USACE) Civil Works facilities using two-parameter Weibull models.",
+          "It turns experts' estimates of cumulative PoF at several ages into a best-fit Weibull curve for",
+          "each asset group, and resamples those estimates to show how uncertain the shape (&beta;) and",
+          "scale (&eta;) parameters are. It then links Operational Condition Assessment (OCA) grades to",
+          "surrogate ages, so an asset's current condition can be turned into a current and future PoF,",
+          "and a sensitivity analysis shows how strongly those results depend on the Weibull parameters.",
+          "Together, these tools support risk-informed asset management decisions where component failure",
+          "data are scarce."
+        ))),
+      h4(class = "mt-4", "What each tab does"),
+      tags$ul(
+        tags$li(HTML("<b>Weibull Explorer:</b> adjust &beta; and &eta; interactively, see the cumulative PoF curve, and read off the PoF, reliability and B10 life at any age.")),
+        tags$li(HTML("<b>Expert Elicitation:</b> for each asset group, fit a Weibull curve to the experts' PoF estimates by nonlinear least squares, report &beta;, &eta; and R<sup>2</sup>, and resample up to 500 times (dropping experts and data points) to give the 10th, 50th and 90th percentiles of the parameters.")),
+        tags$li(HTML("<b>Surrogate Age Analysis:</b> set the D- and F- anchor ages as the ages at chosen PoF levels on the fitted curve, link every condition grade from A to CF to a surrogate age, and project unconditional and conditional PoF up to 50 years ahead.")),
+        tags$li(HTML("<b>Sensitivity Analysis:</b> sweep &beta; and &eta; across the range found by resampling, and summarize how conditional PoF responds for each condition grade over windows of 1, 3, 5, 10, 20 and 50 years."))
+      ),
+      h4(class = "mt-4", "Relevant resources"),
+      tags$ul(lapply(resources, resource_item)),
+      p(class = "text-muted small mt-3",
+        "PDF links open copies of each report kept in the app's ",
+        tags$a(href = repo_url, target = "_blank", rel = "noopener", "GitHub repository"),
+        ". Other links go to the official source where one is available.")
+    )
+  ),
 
   # ---- Tab 1: Weibull Explorer ----
   nav_panel(

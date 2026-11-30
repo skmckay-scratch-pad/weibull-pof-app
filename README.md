@@ -2,8 +2,11 @@
 
 An R Shiny app for assessing infrastructure probability of failure (PoF) with two-parameter Weibull curves.
 
+**Live app:** https://skmckay-scratch-pad.github.io/weibull-pof-app/ (runs entirely in your browser via [Shinylive](https://posit-dev.github.io/r-shinylive/); the first load downloads R and packages, so allow a little time)
+
 ## Tabs
 
+0. **Home.** The app's purpose, a guide to each tab, and relevant resources: citations with links to bundled PDF copies (in `reports/`) and to official sources where they exist.
 1. **Weibull Explorer.** Adjust the shape (β) and scale (η) with linked sliders and numeric boxes, and see the cumulative PoF curve, F(t) = 1 − exp[−(t/η)^β], on an interactive plotly chart. It includes:
    - a reference line at t = η (63.2% PoF)
    - a PoF and reliability readout at a time you choose
@@ -42,10 +45,21 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
 
 ## Data
 
-`data/ExpertElicitation.csv` holds expert PoF estimates with the columns `Asset.Group`, `Expert`, `Time.years` and `Value` (PoF from 0 to 1). You can upload a replacement with the same columns on the Expert Elicitation tab.
+`data/ExpertElicitation.csv` holds expert PoF estimates for 31 asset groups (6 experts × 5 times each), with the columns `Asset.Group`, `Expert`, `Time.years` and `Value` (PoF from 0 to 1). You can upload a replacement with the same columns on the Expert Elicitation tab.
 
 
-## Running the app
+## Deployment (GitHub Pages)
+
+`.github/workflows/deploy-shinylive.yml` runs on every push to `main`:
+1. It copies `app.R`, `R/` and `data/` into a staging folder, so the reports aren't part of the browser download.
+2. It exports that folder with `shinylive::export()`.
+3. It publishes the result to GitHub Pages.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Everything in the live app, including the code and the bundled data, can be downloaded by anyone with the link.
+
+## Running the app locally
 
 ```r
 install.packages(c("shiny", "bslib", "plotly", "DT"))
@@ -60,4 +74,6 @@ R/weibull_functions.R    # Weibull CDF, quantiles, conditional PoF, condition-to
                          # PoF projection, sensitivity sweep and summary,
                          # NLS fit and resampling for expert elicitation
 data/ExpertElicitation.csv
+reports/                 # PDF copies of the reports cited on the Home tab
+.github/workflows/deploy-shinylive.yml
 ```

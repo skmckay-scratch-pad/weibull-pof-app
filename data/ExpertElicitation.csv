@@ -209,3 +209,723 @@ Controls B,Expert03,35,0.99
 Controls B,Expert04,35,1
 Controls B,Expert05,35,1
 Controls B,Expert06,35,1
+Cranes and Hoists A,Expert01,16,0.01
+Cranes and Hoists A,Expert02,16,0
+Cranes and Hoists A,Expert03,16,0.1
+Cranes and Hoists A,Expert04,16,0.01
+Cranes and Hoists A,Expert05,16,0.001
+Cranes and Hoists A,Expert06,16,0.01
+Cranes and Hoists A,Expert01,32,0.1
+Cranes and Hoists A,Expert02,32,0.04
+Cranes and Hoists A,Expert03,32,0.15
+Cranes and Hoists A,Expert04,32,0.1
+Cranes and Hoists A,Expert05,32,0.01
+Cranes and Hoists A,Expert06,32,0.1
+Cranes and Hoists A,Expert01,48,0.25
+Cranes and Hoists A,Expert02,48,0.15
+Cranes and Hoists A,Expert03,48,0.4
+Cranes and Hoists A,Expert04,48,0.35
+Cranes and Hoists A,Expert05,48,0.1
+Cranes and Hoists A,Expert06,48,0.4
+Cranes and Hoists A,Expert01,64,0.4
+Cranes and Hoists A,Expert02,64,0.25
+Cranes and Hoists A,Expert03,64,0.6
+Cranes and Hoists A,Expert04,64,0.8
+Cranes and Hoists A,Expert05,64,0.25
+Cranes and Hoists A,Expert06,64,0.6
+Cranes and Hoists A,Expert01,80,0.6
+Cranes and Hoists A,Expert02,80,0.7
+Cranes and Hoists A,Expert03,80,0.9
+Cranes and Hoists A,Expert04,80,0.95
+Cranes and Hoists A,Expert05,80,0.7
+Cranes and Hoists A,Expert06,80,0.8
+Cranes and Hoists B,Expert01,10,0.01
+Cranes and Hoists B,Expert02,10,0.01
+Cranes and Hoists B,Expert03,10,0.01
+Cranes and Hoists B,Expert04,10,0.01
+Cranes and Hoists B,Expert05,10,0.001
+Cranes and Hoists B,Expert06,10,0.01
+Cranes and Hoists B,Expert01,20,0.05
+Cranes and Hoists B,Expert02,20,0.05
+Cranes and Hoists B,Expert03,20,0.05
+Cranes and Hoists B,Expert04,20,0.07
+Cranes and Hoists B,Expert05,20,0.03
+Cranes and Hoists B,Expert06,20,0.1
+Cranes and Hoists B,Expert01,30,0.2
+Cranes and Hoists B,Expert02,30,0.15
+Cranes and Hoists B,Expert03,30,0.2
+Cranes and Hoists B,Expert04,30,0.25
+Cranes and Hoists B,Expert05,30,0.2
+Cranes and Hoists B,Expert06,30,0.25
+Cranes and Hoists B,Expert01,40,0.8
+Cranes and Hoists B,Expert02,40,0.85
+Cranes and Hoists B,Expert03,40,0.5
+Cranes and Hoists B,Expert04,40,0.7
+Cranes and Hoists B,Expert05,40,0.7
+Cranes and Hoists B,Expert06,40,0.6
+Cranes and Hoists B,Expert01,50,0.95
+Cranes and Hoists B,Expert02,50,0.98
+Cranes and Hoists B,Expert03,50,0.7
+Cranes and Hoists B,Expert04,50,0.95
+Cranes and Hoists B,Expert05,50,0.95
+Cranes and Hoists B,Expert06,50,0.8
+Earthen A,Expert01,30,0.001
+Earthen A,Expert02,30,0
+Earthen A,Expert03,30,0.001
+Earthen A,Expert04,30,0.01
+Earthen A,Expert05,30,0.001
+Earthen A,Expert06,30,0.01
+Earthen A,Expert01,60,0.01
+Earthen A,Expert02,60,0.04
+Earthen A,Expert03,60,0.002
+Earthen A,Expert04,60,0.07
+Earthen A,Expert05,60,0.01
+Earthen A,Expert06,60,0.05
+Earthen A,Expert01,90,0.02
+Earthen A,Expert02,90,0.1
+Earthen A,Expert03,90,0.01
+Earthen A,Expert04,90,0.14
+Earthen A,Expert05,90,0.05
+Earthen A,Expert06,90,0.1
+Earthen A,Expert01,120,0.05
+Earthen A,Expert02,120,0.12
+Earthen A,Expert03,120,0.1
+Earthen A,Expert04,120,0.3
+Earthen A,Expert05,120,0.15
+Earthen A,Expert06,120,0.2
+Earthen A,Expert01,150,0.1
+Earthen A,Expert02,150,0.15
+Earthen A,Expert03,150,0.2
+Earthen A,Expert04,150,0.6
+Earthen A,Expert05,150,0.4
+Earthen A,Expert06,150,0.3
+Electrical A,Expert01,12,0.05
+Electrical A,Expert02,12,0.01
+Electrical A,Expert03,12,0.05
+Electrical A,Expert04,12,0.05
+Electrical A,Expert05,12,0.001
+Electrical A,Expert06,12,0.01
+Electrical A,Expert01,24,0.1
+Electrical A,Expert02,24,0.1
+Electrical A,Expert03,24,0.1
+Electrical A,Expert04,24,0.15
+Electrical A,Expert05,24,0.02
+Electrical A,Expert06,24,0.05
+Electrical A,Expert01,36,0.2
+Electrical A,Expert02,36,0.2
+Electrical A,Expert03,36,0.25
+Electrical A,Expert04,36,0.6
+Electrical A,Expert05,36,0.15
+Electrical A,Expert06,36,0.25
+Electrical A,Expert01,48,0.75
+Electrical A,Expert02,48,0.75
+Electrical A,Expert03,48,0.6
+Electrical A,Expert04,48,0.9
+Electrical A,Expert05,48,0.6
+Electrical A,Expert06,48,0.6
+Electrical A,Expert01,60,0.9
+Electrical A,Expert02,60,0.95
+Electrical A,Expert03,60,0.9
+Electrical A,Expert04,60,1
+Electrical A,Expert05,60,0.9
+Electrical A,Expert06,60,0.9
+Electrical B,Expert01,12,0.05
+Electrical B,Expert02,12,0.01
+Electrical B,Expert03,12,0.05
+Electrical B,Expert04,12,0.01
+Electrical B,Expert05,12,0.0015
+Electrical B,Expert06,12,0.05
+Electrical B,Expert01,24,0.1
+Electrical B,Expert02,24,0.1
+Electrical B,Expert03,24,0.1
+Electrical B,Expert04,24,0.05
+Electrical B,Expert05,24,0.1
+Electrical B,Expert06,24,0.1
+Electrical B,Expert01,36,0.3
+Electrical B,Expert02,36,0.3
+Electrical B,Expert03,36,0.3
+Electrical B,Expert04,36,0.4
+Electrical B,Expert05,36,0.56
+Electrical B,Expert06,36,0.4
+Electrical B,Expert01,48,0.4
+Electrical B,Expert02,48,0.6
+Electrical B,Expert03,48,0.7
+Electrical B,Expert04,48,0.8
+Electrical B,Expert05,48,0.995
+Electrical B,Expert06,48,0.75
+Electrical B,Expert01,60,0.8
+Electrical B,Expert02,60,0.95
+Electrical B,Expert03,60,0.9
+Electrical B,Expert04,60,1
+Electrical B,Expert05,60,1
+Electrical B,Expert06,60,0.95
+Electrical C,Expert01,10,0.01
+Electrical C,Expert02,10,0.01
+Electrical C,Expert03,10,0.01
+Electrical C,Expert04,10,0.01
+Electrical C,Expert05,10,0.001
+Electrical C,Expert06,10,0.01
+Electrical C,Expert01,20,0.05
+Electrical C,Expert02,20,0.05
+Electrical C,Expert03,20,0.05
+Electrical C,Expert04,20,0.05
+Electrical C,Expert05,20,0.03
+Electrical C,Expert06,20,0.1
+Electrical C,Expert01,30,0.1
+Electrical C,Expert02,30,0.2
+Electrical C,Expert03,30,0.15
+Electrical C,Expert04,30,0.1
+Electrical C,Expert05,30,0.2
+Electrical C,Expert06,30,0.3
+Electrical C,Expert01,40,0.5
+Electrical C,Expert02,40,0.7
+Electrical C,Expert03,40,0.45
+Electrical C,Expert04,40,0.5
+Electrical C,Expert05,40,0.7
+Electrical C,Expert06,40,0.5
+Electrical C,Expert01,50,0.7
+Electrical C,Expert02,50,0.98
+Electrical C,Expert03,50,0.8
+Electrical C,Expert04,50,0.95
+Electrical C,Expert05,50,1
+Electrical C,Expert06,50,0.9
+Electrical D,Expert01,8,0.1
+Electrical D,Expert02,8,0.01
+Electrical D,Expert03,8,0.01
+Electrical D,Expert04,8,0.01
+Electrical D,Expert05,8,0.001
+Electrical D,Expert06,8,0.01
+Electrical D,Expert01,16,0.4
+Electrical D,Expert02,16,0.04
+Electrical D,Expert03,16,0.1
+Electrical D,Expert04,16,0.05
+Electrical D,Expert05,16,0.03
+Electrical D,Expert06,16,0.05
+Electrical D,Expert01,24,0.6
+Electrical D,Expert02,24,0.1
+Electrical D,Expert03,24,0.2
+Electrical D,Expert04,24,0.3
+Electrical D,Expert05,24,0.2
+Electrical D,Expert06,24,0.1
+Electrical D,Expert01,32,0.95
+Electrical D,Expert02,32,0.25
+Electrical D,Expert03,32,0.4
+Electrical D,Expert04,32,0.7
+Electrical D,Expert05,32,0.7
+Electrical D,Expert06,32,0.25
+Electrical D,Expert01,40,0.99
+Electrical D,Expert02,40,0.8
+Electrical D,Expert03,40,0.9
+Electrical D,Expert04,40,0.95
+Electrical D,Expert05,40,1
+Electrical D,Expert06,40,0.5
+Electrical E,Expert01,12,0
+Electrical E,Expert02,12,0
+Electrical E,Expert03,12,0.01
+Electrical E,Expert04,12,0.001
+Electrical E,Expert05,12,0.001
+Electrical E,Expert06,12,0.001
+Electrical E,Expert01,24,0
+Electrical E,Expert02,24,0.04
+Electrical E,Expert03,24,0.05
+Electrical E,Expert04,24,0.03
+Electrical E,Expert05,24,0.002
+Electrical E,Expert06,24,0.01
+Electrical E,Expert01,36,0
+Electrical E,Expert02,36,0.08
+Electrical E,Expert03,36,0.1
+Electrical E,Expert04,36,0.06
+Electrical E,Expert05,36,0.005
+Electrical E,Expert06,36,0.1
+Electrical E,Expert01,48,0
+Electrical E,Expert02,48,0.1
+Electrical E,Expert03,48,0.2
+Electrical E,Expert04,48,0.15
+Electrical E,Expert05,48,0.01
+Electrical E,Expert06,48,0.2
+Electrical E,Expert01,60,0
+Electrical E,Expert02,60,0.25
+Electrical E,Expert03,60,0.5
+Electrical E,Expert04,60,0.4
+Electrical E,Expert05,60,0.05
+Electrical E,Expert06,60,0.3
+In-River Structures A,Expert01,30,0
+In-River Structures A,Expert02,30,0
+In-River Structures A,Expert03,30,0.001
+In-River Structures A,Expert04,30,0.001
+In-River Structures A,Expert05,30,0.001
+In-River Structures A,Expert06,30,0.01
+In-River Structures A,Expert01,60,0.02
+In-River Structures A,Expert02,60,0.05
+In-River Structures A,Expert03,60,0.01
+In-River Structures A,Expert04,60,0.1
+In-River Structures A,Expert05,60,0.03
+In-River Structures A,Expert06,60,0.1
+In-River Structures A,Expert01,90,0.05
+In-River Structures A,Expert02,90,0.15
+In-River Structures A,Expert03,90,0.1
+In-River Structures A,Expert04,90,0.2
+In-River Structures A,Expert05,90,0.15
+In-River Structures A,Expert06,90,0.2
+In-River Structures A,Expert01,120,0.1
+In-River Structures A,Expert02,120,0.35
+In-River Structures A,Expert03,120,0.25
+In-River Structures A,Expert04,120,0.35
+In-River Structures A,Expert05,120,0.6
+In-River Structures A,Expert06,120,0.3
+In-River Structures A,Expert01,150,0.2
+In-River Structures A,Expert02,150,0.5
+In-River Structures A,Expert03,150,0.5
+In-River Structures A,Expert04,150,0.75
+In-River Structures A,Expert05,150,0.9
+In-River Structures A,Expert06,150,0.5
+In-River Structures B,Expert01,15,0.02
+In-River Structures B,Expert02,15,0.01
+In-River Structures B,Expert03,15,0.05
+In-River Structures B,Expert04,15,0.01
+In-River Structures B,Expert05,15,0.001
+In-River Structures B,Expert06,15,0.1
+In-River Structures B,Expert01,30,0.05
+In-River Structures B,Expert02,30,0.05
+In-River Structures B,Expert03,30,0.15
+In-River Structures B,Expert04,30,0.05
+In-River Structures B,Expert05,30,0.05
+In-River Structures B,Expert06,30,0.25
+In-River Structures B,Expert01,45,0.3
+In-River Structures B,Expert02,45,0.2
+In-River Structures B,Expert03,45,0.3
+In-River Structures B,Expert04,45,0.1
+In-River Structures B,Expert05,45,0.2
+In-River Structures B,Expert06,45,0.4
+In-River Structures B,Expert01,60,0.6
+In-River Structures B,Expert02,60,0.4
+In-River Structures B,Expert03,60,0.6
+In-River Structures B,Expert04,60,0.4
+In-River Structures B,Expert05,60,0.6
+In-River Structures B,Expert06,60,0.7
+In-River Structures B,Expert01,75,0.8
+In-River Structures B,Expert02,75,0.7
+In-River Structures B,Expert03,75,0.85
+In-River Structures B,Expert04,75,0.75
+In-River Structures B,Expert05,75,0.9
+In-River Structures B,Expert06,75,0.9
+Metals A,Expert01,20,0.02
+Metals A,Expert02,20,0.02
+Metals A,Expert03,20,0.01
+Metals A,Expert04,20,0.01
+Metals A,Expert05,20,0.001
+Metals A,Expert06,20,0.01
+Metals A,Expert01,40,0.2
+Metals A,Expert02,40,0.1
+Metals A,Expert03,40,0.08
+Metals A,Expert04,40,0.1
+Metals A,Expert05,40,0.005
+Metals A,Expert06,40,0.1
+Metals A,Expert01,60,0.9
+Metals A,Expert02,60,0.75
+Metals A,Expert03,60,0.15
+Metals A,Expert04,60,0.3
+Metals A,Expert05,60,0.1
+Metals A,Expert06,60,0.15
+Metals A,Expert01,80,0.95
+Metals A,Expert02,80,0.9
+Metals A,Expert03,80,0.4
+Metals A,Expert04,80,0.7
+Metals A,Expert05,80,0.2
+Metals A,Expert06,80,0.4
+Metals A,Expert01,100,0.99
+Metals A,Expert02,100,0.95
+Metals A,Expert03,100,0.85
+Metals A,Expert04,100,0.95
+Metals A,Expert05,100,0.85
+Metals A,Expert06,100,0.8
+Metals B,Expert01,16,0.01
+Metals B,Expert02,16,0.01
+Metals B,Expert03,16,0.01
+Metals B,Expert04,16,0.01
+Metals B,Expert05,16,0.001
+Metals B,Expert06,16,0.001
+Metals B,Expert01,32,0.04
+Metals B,Expert02,32,0.05
+Metals B,Expert03,32,0.08
+Metals B,Expert04,32,0.05
+Metals B,Expert05,32,0.01
+Metals B,Expert06,32,0.01
+Metals B,Expert01,48,0.06
+Metals B,Expert02,48,0.1
+Metals B,Expert03,48,0.15
+Metals B,Expert04,48,0.1
+Metals B,Expert05,48,0.1
+Metals B,Expert06,48,0.1
+Metals B,Expert01,64,0.15
+Metals B,Expert02,64,0.2
+Metals B,Expert03,64,0.3
+Metals B,Expert04,64,0.35
+Metals B,Expert05,64,0.25
+Metals B,Expert06,64,0.25
+Metals B,Expert01,80,0.3
+Metals B,Expert02,80,0.5
+Metals B,Expert03,80,0.8
+Metals B,Expert04,80,0.8
+Metals B,Expert05,80,0.7
+Metals B,Expert06,80,0.5
+Metals C,Expert01,20,0.01
+Metals C,Expert02,20,0
+Metals C,Expert03,20,0.001
+Metals C,Expert04,20,0.001
+Metals C,Expert05,20,0.0015
+Metals C,Expert06,20,0.001
+Metals C,Expert01,40,0.02
+Metals C,Expert02,40,0
+Metals C,Expert03,40,0.01
+Metals C,Expert04,40,0.05
+Metals C,Expert05,40,0.01
+Metals C,Expert06,40,0.01
+Metals C,Expert01,60,0.05
+Metals C,Expert02,60,0.05
+Metals C,Expert03,60,0.05
+Metals C,Expert04,60,0.15
+Metals C,Expert05,60,0.1
+Metals C,Expert06,60,0.1
+Metals C,Expert01,80,0.1
+Metals C,Expert02,80,0.15
+Metals C,Expert03,80,0.2
+Metals C,Expert04,80,0.25
+Metals C,Expert05,80,0.25
+Metals C,Expert06,80,0.3
+Metals C,Expert01,100,0.2
+Metals C,Expert02,100,0.25
+Metals C,Expert03,100,0.4
+Metals C,Expert04,100,0.6
+Metals C,Expert05,100,0.5
+Metals C,Expert06,100,0.6
+Metals D,Expert01,10,0.01
+Metals D,Expert02,10,0.01
+Metals D,Expert03,10,0.01
+Metals D,Expert04,10,0.01
+Metals D,Expert05,10,0.001
+Metals D,Expert06,10,0.01
+Metals D,Expert01,20,0.02
+Metals D,Expert02,20,0.05
+Metals D,Expert03,20,0.05
+Metals D,Expert04,20,0.03
+Metals D,Expert05,20,0.03
+Metals D,Expert06,20,0.1
+Metals D,Expert01,30,0.1
+Metals D,Expert02,30,0.2
+Metals D,Expert03,30,0.25
+Metals D,Expert04,30,0.2
+Metals D,Expert05,30,0.2
+Metals D,Expert06,30,0.2
+Metals D,Expert01,40,0.4
+Metals D,Expert02,40,0.7
+Metals D,Expert03,40,0.6
+Metals D,Expert04,40,0.5
+Metals D,Expert05,40,0.7
+Metals D,Expert06,40,0.5
+Metals D,Expert01,50,0.5
+Metals D,Expert02,50,0.9
+Metals D,Expert03,50,0.85
+Metals D,Expert04,50,0.9
+Metals D,Expert05,50,1
+Metals D,Expert06,50,0.7
+Metals E,Expert01,20,0.05
+Metals E,Expert02,20,0.01
+Metals E,Expert03,20,0.01
+Metals E,Expert04,20,0.001
+Metals E,Expert05,20,0.001
+Metals E,Expert06,20,0.01
+Metals E,Expert01,40,0.15
+Metals E,Expert02,40,0.1
+Metals E,Expert03,40,0.02
+Metals E,Expert04,40,0.05
+Metals E,Expert05,40,0.02
+Metals E,Expert06,40,0.05
+Metals E,Expert01,60,0.2
+Metals E,Expert02,60,0.2
+Metals E,Expert03,60,0.15
+Metals E,Expert04,60,0.15
+Metals E,Expert05,60,0.1
+Metals E,Expert06,60,0.2
+Metals E,Expert01,80,0.5
+Metals E,Expert02,80,0.7
+Metals E,Expert03,80,0.35
+Metals E,Expert04,80,0.4
+Metals E,Expert05,80,0.25
+Metals E,Expert06,80,0.4
+Metals E,Expert01,100,0.9
+Metals E,Expert02,100,0.9
+Metals E,Expert03,100,0.6
+Metals E,Expert04,100,0.8
+Metals E,Expert05,100,0.8
+Metals E,Expert06,100,0.8
+Operating Equipment A,Expert01,15,0.05
+Operating Equipment A,Expert02,15,0.01
+Operating Equipment A,Expert03,15,0.01
+Operating Equipment A,Expert04,15,0.01
+Operating Equipment A,Expert05,15,0.001
+Operating Equipment A,Expert06,15,0.01
+Operating Equipment A,Expert01,30,0.1
+Operating Equipment A,Expert02,30,0.05
+Operating Equipment A,Expert03,30,0.08
+Operating Equipment A,Expert04,30,0.1
+Operating Equipment A,Expert05,30,0.03
+Operating Equipment A,Expert06,30,0.1
+Operating Equipment A,Expert01,45,0.5
+Operating Equipment A,Expert02,45,0.2
+Operating Equipment A,Expert03,45,0.25
+Operating Equipment A,Expert04,45,0.2
+Operating Equipment A,Expert05,45,0.2
+Operating Equipment A,Expert06,45,0.4
+Operating Equipment A,Expert01,60,0.75
+Operating Equipment A,Expert02,60,0.7
+Operating Equipment A,Expert03,60,0.55
+Operating Equipment A,Expert04,60,0.55
+Operating Equipment A,Expert05,60,0.7
+Operating Equipment A,Expert06,60,0.6
+Operating Equipment A,Expert01,75,0.95
+Operating Equipment A,Expert02,75,0.95
+Operating Equipment A,Expert03,75,0.85
+Operating Equipment A,Expert04,75,0.999
+Operating Equipment A,Expert05,75,1
+Operating Equipment A,Expert06,75,0.8
+Operating Equipment B,Expert01,10,0.05
+Operating Equipment B,Expert02,10,0.01
+Operating Equipment B,Expert03,10,0.03
+Operating Equipment B,Expert04,10,0.03
+Operating Equipment B,Expert05,10,0.0015
+Operating Equipment B,Expert06,10,0.01
+Operating Equipment B,Expert01,20,0.2
+Operating Equipment B,Expert02,20,0.05
+Operating Equipment B,Expert03,20,0.1
+Operating Equipment B,Expert04,20,0.1
+Operating Equipment B,Expert05,20,0.1
+Operating Equipment B,Expert06,20,0.15
+Operating Equipment B,Expert01,30,0.6
+Operating Equipment B,Expert02,30,0.25
+Operating Equipment B,Expert03,30,0.2
+Operating Equipment B,Expert04,30,0.5
+Operating Equipment B,Expert05,30,0.56
+Operating Equipment B,Expert06,30,0.4
+Operating Equipment B,Expert01,40,0.8
+Operating Equipment B,Expert02,40,0.75
+Operating Equipment B,Expert03,40,0.6
+Operating Equipment B,Expert04,40,0.85
+Operating Equipment B,Expert05,40,0.995
+Operating Equipment B,Expert06,40,0.7
+Operating Equipment B,Expert01,50,0.99
+Operating Equipment B,Expert02,50,1
+Operating Equipment B,Expert03,50,0.8
+Operating Equipment B,Expert04,50,1
+Operating Equipment B,Expert05,50,1
+Operating Equipment B,Expert06,50,0.95
+Operating Equipment C,Expert01,12,0.05
+Operating Equipment C,Expert02,12,0.02
+Operating Equipment C,Expert03,12,0.01
+Operating Equipment C,Expert04,12,0.01
+Operating Equipment C,Expert05,12,0.001
+Operating Equipment C,Expert06,12,0.01
+Operating Equipment C,Expert01,24,0.1
+Operating Equipment C,Expert02,24,0.05
+Operating Equipment C,Expert03,24,0.07
+Operating Equipment C,Expert04,24,0.02
+Operating Equipment C,Expert05,24,0.03
+Operating Equipment C,Expert06,24,0.1
+Operating Equipment C,Expert01,36,0.2
+Operating Equipment C,Expert02,36,0.2
+Operating Equipment C,Expert03,36,0.2
+Operating Equipment C,Expert04,36,0.1
+Operating Equipment C,Expert05,36,0.2
+Operating Equipment C,Expert06,36,0.2
+Operating Equipment C,Expert01,48,0.6
+Operating Equipment C,Expert02,48,0.95
+Operating Equipment C,Expert03,48,0.6
+Operating Equipment C,Expert04,48,0.5
+Operating Equipment C,Expert05,48,0.7
+Operating Equipment C,Expert06,48,0.6
+Operating Equipment C,Expert01,60,0.8
+Operating Equipment C,Expert02,60,1
+Operating Equipment C,Expert03,60,0.95
+Operating Equipment C,Expert04,60,0.85
+Operating Equipment C,Expert05,60,1
+Operating Equipment C,Expert06,60,0.8
+Operating Equipment D,Expert01,10,0.1
+Operating Equipment D,Expert02,10,0.01
+Operating Equipment D,Expert03,10,0.03
+Operating Equipment D,Expert04,10,0.1
+Operating Equipment D,Expert05,10,0.001
+Operating Equipment D,Expert06,10,0.01
+Operating Equipment D,Expert01,20,0.3
+Operating Equipment D,Expert02,20,0.05
+Operating Equipment D,Expert03,20,0.1
+Operating Equipment D,Expert04,20,0.2
+Operating Equipment D,Expert05,20,0.03
+Operating Equipment D,Expert06,20,0.04
+Operating Equipment D,Expert01,30,0.6
+Operating Equipment D,Expert02,30,0.5
+Operating Equipment D,Expert03,30,0.4
+Operating Equipment D,Expert04,30,0.35
+Operating Equipment D,Expert05,30,0.2
+Operating Equipment D,Expert06,30,0.7
+Operating Equipment D,Expert01,40,0.75
+Operating Equipment D,Expert02,40,0.95
+Operating Equipment D,Expert03,40,0.75
+Operating Equipment D,Expert04,40,0.55
+Operating Equipment D,Expert05,40,0.7
+Operating Equipment D,Expert06,40,0.9
+Operating Equipment D,Expert01,50,0.95
+Operating Equipment D,Expert02,50,1
+Operating Equipment D,Expert03,50,0.95
+Operating Equipment D,Expert04,50,0.75
+Operating Equipment D,Expert05,50,1
+Operating Equipment D,Expert06,50,1
+Operating Equipment E,Expert01,8,0.01
+Operating Equipment E,Expert02,8,0.01
+Operating Equipment E,Expert03,8,0.03
+Operating Equipment E,Expert04,8,0.1
+Operating Equipment E,Expert05,8,0.001
+Operating Equipment E,Expert06,8,0.01
+Operating Equipment E,Expert01,16,0.05
+Operating Equipment E,Expert02,16,0.04
+Operating Equipment E,Expert03,16,0.1
+Operating Equipment E,Expert04,16,0.2
+Operating Equipment E,Expert05,16,0.03
+Operating Equipment E,Expert06,16,0.1
+Operating Equipment E,Expert01,24,0.1
+Operating Equipment E,Expert02,24,0.25
+Operating Equipment E,Expert03,24,0.3
+Operating Equipment E,Expert04,24,0.7
+Operating Equipment E,Expert05,24,0.2
+Operating Equipment E,Expert06,24,0.3
+Operating Equipment E,Expert01,32,0.6
+Operating Equipment E,Expert02,32,0.75
+Operating Equipment E,Expert03,32,0.75
+Operating Equipment E,Expert04,32,0.95
+Operating Equipment E,Expert05,32,0.7
+Operating Equipment E,Expert06,32,0.6
+Operating Equipment E,Expert01,40,0.95
+Operating Equipment E,Expert02,40,0.95
+Operating Equipment E,Expert03,40,0.97
+Operating Equipment E,Expert04,40,1
+Operating Equipment E,Expert05,40,1
+Operating Equipment E,Expert06,40,0.9
+Operating Equipment F,Expert01,10,0.01
+Operating Equipment F,Expert02,10,0.01
+Operating Equipment F,Expert03,10,0.01
+Operating Equipment F,Expert04,10,0.01
+Operating Equipment F,Expert05,10,0.001
+Operating Equipment F,Expert06,10,0.001
+Operating Equipment F,Expert01,20,0.1
+Operating Equipment F,Expert02,20,0.1
+Operating Equipment F,Expert03,20,0.02
+Operating Equipment F,Expert04,20,0.07
+Operating Equipment F,Expert05,20,0.03
+Operating Equipment F,Expert06,20,0.01
+Operating Equipment F,Expert01,30,0.2
+Operating Equipment F,Expert02,30,0.25
+Operating Equipment F,Expert03,30,0.05
+Operating Equipment F,Expert04,30,0.15
+Operating Equipment F,Expert05,30,0.2
+Operating Equipment F,Expert06,30,0.1
+Operating Equipment F,Expert01,40,0.5
+Operating Equipment F,Expert02,40,0.75
+Operating Equipment F,Expert03,40,0.1
+Operating Equipment F,Expert04,40,0.4
+Operating Equipment F,Expert05,40,0.7
+Operating Equipment F,Expert06,40,0.3
+Operating Equipment F,Expert01,50,0.8
+Operating Equipment F,Expert02,50,0.98
+Operating Equipment F,Expert03,50,0.3
+Operating Equipment F,Expert04,50,0.8
+Operating Equipment F,Expert05,50,0.95
+Operating Equipment F,Expert06,50,0.7
+Paved Features,Expert01,8,0.01
+Paved Features,Expert02,8,0
+Paved Features,Expert03,8,0.01
+Paved Features,Expert04,8,0.01
+Paved Features,Expert05,8,0.001
+Paved Features,Expert06,8,0.01
+Paved Features,Expert01,16,0.02
+Paved Features,Expert02,16,0.05
+Paved Features,Expert03,16,0.05
+Paved Features,Expert04,16,0.05
+Paved Features,Expert05,16,0.03
+Paved Features,Expert06,16,0.05
+Paved Features,Expert01,24,0.1
+Paved Features,Expert02,24,0.1
+Paved Features,Expert03,24,0.1
+Paved Features,Expert04,24,0.2
+Paved Features,Expert05,24,0.15
+Paved Features,Expert06,24,0.2
+Paved Features,Expert01,32,0.2
+Paved Features,Expert02,32,0.2
+Paved Features,Expert03,32,0.3
+Paved Features,Expert04,32,0.4
+Paved Features,Expert05,32,0.6
+Paved Features,Expert06,32,0.4
+Paved Features,Expert01,40,0.4
+Paved Features,Expert02,40,0.75
+Paved Features,Expert03,40,0.7
+Paved Features,Expert04,40,0.7
+Paved Features,Expert05,40,0.9
+Paved Features,Expert06,40,0.6
+Security A,Expert01,5,0.1
+Security A,Expert02,5,0.05
+Security A,Expert03,5,0.05
+Security A,Expert04,5,0.01
+Security A,Expert05,5,0.01
+Security A,Expert06,5,0.1
+Security A,Expert01,10,0.25
+Security A,Expert02,10,0.15
+Security A,Expert03,10,0.2
+Security A,Expert04,10,0.05
+Security A,Expert05,10,0.1
+Security A,Expert06,10,0.25
+Security A,Expert01,15,0.4
+Security A,Expert02,15,0.4
+Security A,Expert03,15,0.4
+Security A,Expert04,15,0.2
+Security A,Expert05,15,0.3
+Security A,Expert06,15,0.4
+Security A,Expert01,20,0.6
+Security A,Expert02,20,0.75
+Security A,Expert03,20,0.6
+Security A,Expert04,20,0.65
+Security A,Expert05,20,0.7
+Security A,Expert06,20,0.8
+Security A,Expert01,25,0.9
+Security A,Expert02,25,0.85
+Security A,Expert03,25,0.9
+Security A,Expert04,25,0.95
+Security A,Expert05,25,1
+Security A,Expert06,25,0.99
+Security B,Expert01,10,0.01
+Security B,Expert02,10,0.01
+Security B,Expert03,10,0.01
+Security B,Expert04,10,0.01
+Security B,Expert05,10,0.001
+Security B,Expert06,10,0.01
+Security B,Expert01,20,0.02
+Security B,Expert02,20,0.04
+Security B,Expert03,20,0.05
+Security B,Expert04,20,0.1
+Security B,Expert05,20,0.01
+Security B,Expert06,20,0.1
+Security B,Expert01,30,0.1
+Security B,Expert02,30,0.1
+Security B,Expert03,30,0.2
+Security B,Expert04,30,0.4
+Security B,Expert05,30,0.1
+Security B,Expert06,30,0.3
+Security B,Expert01,40,0.2
+Security B,Expert02,40,0.4
+Security B,Expert03,40,0.5
+Security B,Expert04,40,0.75
+Security B,Expert05,40,0.25
+Security B,Expert06,40,0.5
+Security B,Expert01,50,0.5
+Security B,Expert02,50,0.8
+Security B,Expert03,50,0.75
+Security B,Expert04,50,0.9
+Security B,Expert05,50,0.7
+Security B,Expert06,50,0.7

@@ -1,0 +1,71 @@
+# Build the Shiny app with Shinylive (R running in the browser via webR) and
+# publish it to GitHub Pages.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: GitHub Actions
+
+name: Deploy Shinylive app to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::shinylive
+            any::shiny
+            any::bslib
+            any::plotly
+            any::DT
+
+      # Stage only the files the app needs, so the reports, README and project
+      # files are not bundled into the browser download.
+      - name: Stage app files
+        run: |
+          mkdir -p build/app
+          cp app.R build/app/
+          cp -r R data build/app/
+
+      - name: Export app with Shinylive
+        shell: Rscript {0}
+        run: |
+          shinylive::export("build/app", "_site")
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
