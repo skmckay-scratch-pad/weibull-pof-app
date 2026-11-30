@@ -141,7 +141,7 @@ ui <- page_navbar(
       h4(class = "mt-4", "What each tab does"),
       tags$ul(
         tags$li(HTML("<b>Weibull Explorer:</b> adjust &beta; and &eta; interactively, see the cumulative PoF curve, and read off the PoF, reliability and B10 life at any age.")),
-        tags$li(HTML("<b>Expert Elicitation:</b> for each asset group, fit a Weibull curve to the experts' PoF estimates by nonlinear least squares, report &beta;, &eta; and R<sup>2</sup>, and resample up to 500 times (dropping experts and data points) to give the 10th, 50th and 90th percentiles of the parameters.")),
+        tags$li(HTML("<b>Expert Elicitation:</b> for each asset group, fit a Weibull curve to the experts' PoF estimates by nonlinear least squares, report &beta;, &eta; and R<sup>2</sup>, and resample up to 200 times (dropping experts and data points) to give the 10th, 50th and 90th percentiles of the parameters.")),
         tags$li(HTML("<b>Surrogate Age Analysis:</b> set the D- and F- anchor ages as the ages at chosen PoF levels on the fitted curve, link every condition grade from A to CF to a surrogate age, and project unconditional and conditional PoF up to 50 years ahead.")),
         tags$li(HTML("<b>Sensitivity Analysis:</b> sweep &beta; and &eta; across the range found by resampling, and summarize how conditional PoF responds for each condition grade over windows of 1, 3, 5, 10, 20 and 50 years."))
       ),
@@ -204,7 +204,7 @@ ui <- page_navbar(
         selectInput("ee_group", "Asset group", choices = NULL),
         hr(),
         h5("Resampling"),
-        numericInput("ee_iter", "Iterations (max 500)", value = 500, min = 50, max = 500, step = 50),
+        numericInput("ee_iter", "Iterations (max 200)", value = 200, min = 25, max = 200, step = 25),
         sliderInput("ee_drop_pct", "Share of remaining points dropped", min = 0, max = 40,
                     value = 20, step = 5, post = "%"),
         numericInput("ee_seed", "Random seed", value = 2026, step = 1),
@@ -477,7 +477,7 @@ server <- function(input, output, session) {
 
   # Shared, cached analysis of one asset group (used by tabs 2, 3 and 4)
   ee_settings <- reactive(list(
-    n_it  = min(max(num_or(input$ee_iter, 500), 1), 500),
+    n_it  = min(max(num_or(input$ee_iter, 200), 1), 200),
     seed  = num_or(input$ee_seed, 2026),
     dropf = num_or(input$ee_drop_pct, 20) / 100,
     src   = if (is.null(input$ee_file)) "default" else input$ee_file$datapath

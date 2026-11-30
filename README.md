@@ -15,7 +15,7 @@ An R Shiny app for assessing infrastructure probability of failure (PoF) with tw
 2. **Expert Elicitation.** Pick an asset group from the expert-elicitation data (experts' PoF estimates at several times). The app:
    - fits β and η by **nonlinear least squares on the PoF scale**, starting from a Weibull-plot regression (0 and 1 estimates are used as-is), and reports R² on the PoF scale
    - plots the best-fit curve with each expert's estimates, plus an optional 10th–90th percentile PoF band
-   - brackets parameter uncertainty with up to **500 resampling iterations** (fixed seed). Each iteration drops 1–2 experts at random, then a random share of the remaining points (20% by default), and refits.
+   - brackets parameter uncertainty with up to **200 resampling iterations** (fixed seed). Each iteration drops 1–2 experts at random, then a random share of the remaining points (20% by default), and refits.
    - reports the 10th, 50th and 90th percentiles of β and η, with a β–η scatter and histograms of the iterations
    - lets you download the iteration results as a CSV
 

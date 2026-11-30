@@ -216,9 +216,9 @@ fit_weibull_nls <- function(t, F_obs) {
 # Resampling to bracket parameter uncertainty.  Each iteration drops 1-2
 # experts at random (always keeping at least 2), then drops a random
 # `drop_frac` share of the remaining points, and refits.
-resample_elicitation <- function(d, n_iter = 500, drop_experts = 1:2,
+resample_elicitation <- function(d, n_iter = 200, drop_experts = 1:2,
                                  drop_frac = 0.20, seed = 2026) {
-  n_iter  <- min(max(1, round(n_iter)), 500)
+  n_iter  <- min(max(1, round(n_iter)), 200)
   experts <- unique(d$Expert)
   ne      <- length(experts)
   set.seed(seed)
